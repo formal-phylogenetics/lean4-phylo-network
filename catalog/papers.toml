@@ -550,15 +550,15 @@ root = "Jansson2006Level1"
 status = "todo"
 
 [[paper]]
-id = "holeung2006"
+id = "chan2006"
 family = 2
 order = 12
-authors = "Ho-Leung et al."
+authors = "Chan et al."
 year = "2006"
 title = "RECONSTRUCTING AN ULTRAMETRIC GALLED PHYLOGENETIC NETWORK FROM A DISTANCE MATRIX"
 url = "https://doi.org/10.1142/s0219720006002211"
 kind = "theory+algorithm"
-root = "Holeung2006"
+root = "Chan2006"
 status = "todo"
 
 [[paper]]
@@ -670,15 +670,15 @@ root = "Jin2009"
 status = "todo"
 
 [[paper]]
-id = "leo2009"
+id = "vaniersel2009-uniqueness"
 family = 2
 order = 22
-authors = "Leo, Steven, Matthias"
+authors = "van Iersel, Kelk, Mnich"
 year = "2009"
 title = "UNIQUENESS, INTRACTABILITY AND EXACT ALGORITHMS: REFLECTIONS ON LEVEL-K PHYLOGENETIC NETWORKS"
 url = "https://doi.org/10.1142/s0219720009004308"
 kind = "theory+algorithm"
-root = "Leo2009"
+root = "Vaniersel2009Uniqueness"
 status = "todo"
 
 [[paper]]
@@ -756,15 +756,15 @@ root = "VanIersel2011"
 status = "todo"
 
 [[paper]]
-id = "michel2012"
+id = "habib2012"
 family = 2
 order = 29
-authors = "Michel, Thu-Hien"
+authors = "Habib, To"
 year = "2012"
 title = "Constructing a minimum phylogenetic network from a dense triplet set."
 url = "https://doi.org/10.1142/s0219720012500138"
 kind = "theory+algorithm"
-root = "Michel2012"
+root = "Habib2012"
 status = "todo"
 
 [[paper]]
@@ -816,15 +816,15 @@ root = "Phipps2012"
 status = "todo"
 
 [[paper]]
-id = "philippe2012"
+id = "gambette2012-quartets"
 family = 2
 order = 34
-authors = "Philippe, Vincent, Christophe"
+authors = "Gambette, Berry, Paul"
 year = "2012"
 title = "Quartets and unrooted phylogenetic networks."
 url = "https://doi.org/10.1142/s0219720012500047"
 kind = "theory"
-root = "Philippe2012"
+root = "Gambette2012Quartets"
 status = "todo"
 
 [[paper]]
@@ -2120,15 +2120,15 @@ root = "Meng2009"
 status = "todo"
 
 [[paper]]
-id = "sagi2009"
+id = "snir2009"
 family = 4
 order = 4
-authors = "Sagi, Tamir"
+authors = "Snir, Tuller"
 year = "2009"
 title = "THE NET-HMM APPROACH: PHYLOGENETIC NETWORK INFERENCE BY COMBINING MAXIMUM LIKELIHOOD AND HIDDEN MARKOV MODELS"
 url = "https://doi.org/10.1142/s021972000900428x"
 kind = "theory+algorithm"
-root = "Sagi2009"
+root = "Snir2009"
 status = "todo"
 
 [[paper]]
@@ -2148,7 +2148,7 @@ id = "jml"
 family = 4
 order = 6
 short = "JML"
-authors = "Simon"
+authors = "Joly"
 year = "2012"
 title = "JML: testing hybridization from species trees"
 url = "https://doi.org/10.1111/j.1755-0998.2011.03065.x"
