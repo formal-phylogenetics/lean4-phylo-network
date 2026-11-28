@@ -1,13 +1,16 @@
-# The papers of the collection, one [[paper]] per repository to be, grouped by method family.
+# The papers of this hub, one [[paper]] per repository to be, grouped by family of methods:
+# estimating phylogenetic networks, rooted and semi-directed, and their trees of blobs.
 #
-# Started on 2026-11-21. Titles, authors and years are as first listed: each formalization records
-# the exact citation in its Phase 0, and corrects the entry here.
+# Started on 2026-11-21. The families, their papers and the order of the papers in each, by year,
+# are those of the maintainer's catalogue of the field (2026-11-28). The citations of the entries
+# made before it were checked against Crossref; the others are the catalogue's. Each formalization
+# records the exact citation in its Phase 0, and corrects the entry here.
 #
 # Fields of a paper:
 #   id          the repository is lean4-<id>: the method's name in lower case when the paper names
 #               one, otherwise first author and year, with a keyword when two papers would share it
 #   family      the [[family]] it belongs to (each paper is in exactly one)
-#   order       its place in the family
+#   order       its place in the family, by year
 #   short       the method's name, when it has one
 #   kind        "theory" (an identifiability, characterization or reconstruction
 #               theorem), "theory+algorithm", or "method"
@@ -53,9 +56,109 @@ title = "Tree of blobs"
 # ---------------------------------------------------------------------------------------------
 
 [[paper]]
-id = "banos2019"
+id = "qnet"
 family = 1
 order = 1
+short = "QNet"
+authors = "Grunewald et al."
+year = "2006"
+title = "QNet: An Agglomerative Method for the Construction of Phylogenetic Networks from Weighted Quartets"
+url = "https://doi.org/10.1093/molbev/msl180"
+kind = "method"
+root = "Qnet"
+status = "todo"
+
+[[paper]]
+id = "grunewald2009"
+family = 1
+order = 2
+authors = "Grünewald, Moulton, Spillner"
+year = "2009"
+title = "Consistency of the QNet algorithm for generating planar split networks from weighted quartets"
+url = "https://doi.org/10.1016/j.dam.2008.06.038"
+kind = "theory"
+root = "Grunewald2009"
+status = "todo"
+
+[[paper]]
+id = "durand2011"
+family = 1
+order = 3
+authors = "Durand et al."
+year = "2011"
+title = "Testing for Ancient Admixture between Closely Related Populations"
+url = "https://doi.org/10.1093/molbev/msr048"
+kind = "theory+algorithm"
+root = "Durand2011"
+status = "todo"
+
+[[paper]]
+id = "eslahchi2012"
+family = 1
+order = 4
+authors = "Eslahchi et al."
+year = "2012"
+title = "Constructing circular phylogenetic networks from weighted quartets using simulated annealing."
+url = "https://doi.org/10.1016/j.mbs.2011.11.003"
+kind = "theory+algorithm"
+root = "Eslahchi2012"
+status = "todo"
+
+[[paper]]
+id = "quartet-net"
+family = 1
+order = 5
+short = "Quartet-Net"
+authors = "Yang, Grünewald, Wan"
+year = "2013"
+title = "Quartet-Net: A Quartet-Based Method to Reconstruct Phylogenetic Networks"
+url = "https://doi.org/10.1093/molbev/mst040"
+kind = "theory+algorithm"
+root = "QuartetNet"
+status = "todo"
+
+[[paper]]
+id = "yang2014-quartetbased"
+family = 1
+order = 6
+authors = "Yang et al."
+year = "2014"
+title = "Quartet-based methods to reconstruct phylogenetic networks"
+url = "https://doi.org/10.1186/1752-0509-8-21"
+kind = "theory+algorithm"
+root = "Yang2014Quartetbased"
+status = "todo"
+
+[[paper]]
+id = "snaq"
+family = 1
+order = 7
+short = "SNaQ"
+authors = "Solís-Lemus, Ané"
+year = "2016"
+title = "Inferring Phylogenetic Networks with Maximum Pseudolikelihood Under Incomplete Lineage Sorting"
+url = "https://doi.org/10.1371/journal.pgen.1005896"
+kind = "method"
+root = "Snaq"
+status = "in-progress"
+
+[[paper]]
+id = "phylonetworks"
+family = 1
+order = 8
+short = "PhyloNetworks"
+authors = "Solís-Lemus, Bastide, Ané"
+year = "2017"
+title = "PhyloNetworks: A Package for Phylogenetic Networks"
+url = "https://doi.org/10.1093/molbev/msx235"
+kind = "method"
+root = "Phylonetworks"
+status = "todo"
+
+[[paper]]
+id = "banos2019"
+family = 1
+order = 9
 authors = "Baños"
 year = "2019"
 title = "Identifying Species Network Features from Gene Tree Quartets Under the Coalescent Model"
@@ -73,7 +176,7 @@ covered_by = [
 [[paper]]
 id = "nanuq"
 family = 1
-order = 2
+order = 10
 short = "NANUQ"
 authors = "Allman, Baños, Rhodes"
 year = "2019"
@@ -87,22 +190,22 @@ builds_on = ["banos2019", "allman2023", "tinnik"]
 note = "Formalized: Steps 2 and 3, Theorem 36 (corrected) down to the distance of Step 3, Proposition 9; Steps 4 and 5 and the results on split systems remain"
 
 [[paper]]
-id = "snaq"
+id = "qs-net"
 family = 1
-order = 3
-short = "SNaQ"
-authors = "Solís-Lemus, Ané"
-year = "2016"
-title = "Inferring Phylogenetic Networks with Maximum Pseudolikelihood Under Incomplete Lineage Sorting"
-url = "https://doi.org/10.1371/journal.pgen.1005896"
-kind = "method"
-root = "Snaq"
-status = "in-progress"
+order = 11
+short = "QS-Net"
+authors = "Tan et al."
+year = "2019"
+title = "QS-Net: Reconstructing Phylogenetic Networks Based on Quartet and Sextet"
+url = "https://doi.org/10.3389/fgene.2019.00607"
+kind = "theory+algorithm"
+root = "QsNet"
+status = "todo"
 
 [[paper]]
 id = "allman2024"
 family = 1
-order = 4
+order = 12
 authors = "Allman et al."
 year = "2024"
 title = "Identifiability of Level-1 Species Networks from Gene Tree Quartets"
@@ -113,9 +216,22 @@ status = "todo"
 builds_on = ["banos2019"]
 
 [[paper]]
+id = "inphynet"
+family = 1
+order = 13
+short = "InPhyNet"
+authors = "Kolbow, Kong, Solís-Lemus"
+year = "2025"
+title = "A Method for Massively Scalable Inference of Phylogenetic Networks"
+url = "https://doi.org/10.1101/2025.05.05.652278"
+kind = "method"
+root = "InPhyNet"
+status = "todo"
+
+[[paper]]
 id = "warnow2025"
 family = 1
-order = 5
+order = 14
 authors = "Warnow, Tabatabaee, Evans"
 year = "2025"
 title = "Advances in Estimating Level-1 Phylogenetic Networks from Unrooted SNPs"
@@ -128,9 +244,34 @@ covered_by = [
 ]
 
 [[paper]]
+id = "allman2025"
+family = 1
+order = 15
+authors = "Allman et al."
+year = "2025"
+title = "Beyond Level-1: Identifiability of a Class of Galled Tree-Child Networks"
+url = "https://doi.org/10.1007/s11538-025-01545-8"
+kind = "theory"
+root = "Allman2025"
+status = "todo"
+builds_on = ["allman2024"]
+
+[[paper]]
+id = "frohn2026"
+family = 1
+order = 16
+authors = "Frohn et al."
+year = "2026"
+title = "Bounds on the Sequence Length Sufficient to Reconstruct Binary Level-1 Phylogenetic Networks Under the CFN Model"
+url = "https://doi.org/10.1007/s00026-026-00830-0"
+kind = "method"
+root = "Frohn2026"
+status = "todo"
+
+[[paper]]
 id = "nanuq-plus"
 family = 1
-order = 6
+order = 17
 short = "NANUQ+"
 authors = "Allman et al."
 year = "2025"
@@ -142,62 +283,46 @@ status = "todo"
 builds_on = ["nanuq"]
 
 [[paper]]
-id = "allman2025"
+id = "rosaspuchuri2025"
 family = 1
-order = 7
-authors = "Allman et al."
+order = 18
+authors = "Rosas-Puchuri et al."
 year = "2025"
-title = "Beyond Level-1: Identifiability of a Class of Galled Tree-Child Networks"
-url = "https://doi.org/10.1007/s11538-025-01545-8"
-kind = "theory"
-root = "Allman2025"
-status = "todo"
-builds_on = ["allman2024"]
-
-[[paper]]
-id = "inphynet"
-family = 1
-order = 8
-short = "InPhyNet"
-authors = "Kolbow, Kong, Solís-Lemus"
-year = "2025"
-title = "A Method for Massively Scalable Inference of Phylogenetic Networks"
-url = "https://doi.org/10.1101/2025.05.05.652278"
+title = "Sparse learning for scalable phylogenetic network inference"
+url = "https://doi.org/10.1101/2025.11.16.688704"
 kind = "method"
-root = "InPhyNet"
+root = "Rosaspuchuri2025"
 status = "todo"
 
 [[paper]]
-id = "frohn2026"
+id = "kolbow2026"
 family = 1
-order = 9
-authors = "Frohn et al."
+order = 19
+authors = "Kolbow, Justison, Solís-Lemus"
 year = "2026"
-title = "Bounds on the Sequence Length Sufficient to Reconstruct Binary Level-1 Phylogenetic Networks Under the CFN Model"
-url = "https://doi.org/10.1007/s00026-026-00830-0"
+title = "Beyond Level-1: Fast Inference of Generic Semi-directed Phylogenetic Networks"
+url = "https://doi.org/10.64898/2026.04.17.719296"
 kind = "method"
-root = "Frohn2026"
+root = "Kolbow2026"
 status = "todo"
 
 [[paper]]
-id = "netcs"
+id = "brooqs"
 family = 1
-order = 10
-short = "NetCS"
-authors = "Dai, Molloy"
+order = 20
+short = "BROOQS"
+authors = "Arasti, Mirarab"
 year = "2026"
-title = "Is Level-1 Blob Reconstruction Under the Network Multispecies Coalescent Easy?"
-url = "https://doi.org/10.4230/LIPIcs.WABI.2026.1"
+title = "BROOQS: Quartet-Based Resolution of Level-1 Hybridization Cycles Without Tests of Symmetry"
+url = "https://doi.org/10.64898/2026.08.31.748319"
 kind = "method"
-root = "NetCS"
+root = "Brooqs"
 status = "todo"
-uses = ["lean4-phylo-tree-of-blobs"]
-note = "Takes the tree of blobs as input"
 
 [[paper]]
 id = "camus"
 family = 1
-order = 11
+order = 21
 short = "CAMUS"
 authors = "Willson, Warnow"
 year = "2026"
@@ -211,60 +336,9 @@ commit = "2cc92c267854263ffa3a071dbc91a109ed0d40b3"
 builds_on = ["allman2011"]
 
 [[paper]]
-id = "brooqs"
-family = 1
-order = 12
-short = "BROOQS"
-authors = "Arasti, Mirarab"
-year = "2026"
-title = "BROOQS: Quartet-Based Resolution of Level-1 Hybridization Cycles Without Tests of Symmetry"
-url = "https://doi.org/10.64898/2026.08.31.748319"
-kind = "method"
-root = "Brooqs"
-status = "todo"
-
-[[paper]]
-id = "cummings2026"
-family = 1
-order = 13
-authors = "Cummings et al."
-year = "2026"
-title = "Identifiability of Phylogenetic Networks and Quintet Concordance Factors"
-url = "https://arxiv.org/abs/2608.03544"
-kind = "theory+algorithm"
-root = "Cummings2026"
-status = "todo"
-
-[[paper]]
-id = "snaq-jl"
-family = 1
-order = 14
-short = "SNaQ.jl"
-authors = "Kolbow et al."
-year = "2026"
-title = "SNaQ.jl: Improved Scalability for Level-1 Phylogenetic Network Inference"
-url = "https://doi.org/10.1093/bioinformatics/btag289"
-kind = "method"
-root = "SnaqJl"
-status = "todo"
-builds_on = ["snaq"]
-
-[[paper]]
-id = "kolbow2026"
-family = 1
-order = 15
-authors = "Kolbow, Justison, Solís-Lemus"
-year = "2026"
-title = "Beyond Level-1: Fast Inference of Generic Semi-directed Phylogenetic Networks"
-url = "https://doi.org/10.64898/2026.04.17.719296"
-kind = "method"
-root = "Kolbow2026"
-status = "todo"
-
-[[paper]]
 id = "dimple"
 family = 1
-order = 16
+order = 22
 short = "DIMPLE"
 authors = "Guang et al."
 year = "2026"
@@ -275,29 +349,561 @@ root = "Dimple"
 status = "todo"
 
 [[paper]]
-id = "wicke2026"
+id = "cummings2026"
 family = 1
-order = 17
-authors = "Wicke et al."
+order = 23
+authors = "Cummings et al."
 year = "2026"
-title = "Consensus Methods for Trees of Blobs and Level-1 Phylogenetic Networks"
-url = "https://doi.org/10.64898/2026.10.31.763369"
+title = "Identifiability of Phylogenetic Networks and Quintet Concordance Factors"
+url = "https://arxiv.org/abs/2608.03544"
+kind = "theory+algorithm"
+root = "Cummings2026"
+status = "todo"
+
+[[paper]]
+id = "netcs"
+family = 1
+order = 24
+short = "NetCS"
+authors = "Dai, Molloy"
+year = "2026"
+title = "Is Level-1 Blob Reconstruction Under the Network Multispecies Coalescent Easy?"
+url = "https://doi.org/10.4230/LIPIcs.WABI.2026.1"
 kind = "method"
-root = "Wicke2026"
+root = "NetCS"
 status = "todo"
 uses = ["lean4-phylo-tree-of-blobs"]
-note = "Its full-network results only: results that stop at the tree of blobs are out of scope"
+note = "Takes the tree of blobs as input"
+
+[[paper]]
+id = "mishra2026"
+family = 1
+order = 25
+authors = "Mishra et al."
+year = "2026"
+title = "New approaches to detecting and characterizing introgression in large species trees"
+url = "https://doi.org/10.64898/2026.05.30.728990"
+kind = "method"
+root = "Mishra2026"
+status = "todo"
+
+[[paper]]
+id = "snaq-jl"
+family = 1
+order = 26
+short = "SNaQ.jl"
+authors = "Kolbow et al."
+year = "2026"
+title = "SNaQ.jl: Improved Scalability for Level-1 Phylogenetic Network Inference"
+url = "https://doi.org/10.1093/bioinformatics/btag289"
+kind = "method"
+root = "SnaqJl"
+status = "todo"
+builds_on = ["snaq"]
 
 # ---------------------------------------------------------------------------------------------
 # 2. Combinatorial reconstruction
 # ---------------------------------------------------------------------------------------------
 
-# Semi-directed reconstruction from quartets, quarnets and quinnets
+[[paper]]
+id = "wang2001"
+family = 2
+order = 1
+authors = "Wang, Zhang, Zhang"
+year = "2001"
+title = "Perfect Phylogenetic Networks with Recombination"
+url = "https://doi.org/10.1089/106652701300099119"
+kind = "method"
+root = "Wang2001"
+status = "todo"
+
+[[paper]]
+id = "gusfield2003"
+family = 2
+order = 2
+authors = "Gusfield, Eddhu, Langley"
+year = "2003"
+title = "Efficient reconstruction of phylogenetic networks with constrained recombination."
+url = "https://doi.org/10.1109/csb.2003.1227337"
+kind = "theory+algorithm"
+root = "Gusfield2003"
+status = "todo"
+
+[[paper]]
+id = "neighbor-net"
+family = 2
+order = 3
+short = "Neighbor-Net"
+authors = "Bryant"
+year = "2003"
+title = "Neighbor-Net: An Agglomerative Method for the Construction of Phylogenetic Networks"
+url = "https://doi.org/10.1093/molbev/msh018"
+kind = "theory+algorithm"
+root = "NeighborNet"
+status = "todo"
+
+[[paper]]
+id = "gusfield2004-optimal"
+family = 2
+order = 4
+authors = "Gusfield, Eddhu, Langley"
+year = "2004"
+title = "Optimal, efficient reconstruction of phylogenetic networks with constrained recombination."
+url = "https://doi.org/10.1142/s0219720004000521"
+kind = "theory+algorithm"
+root = "Gusfield2004Optimal"
+status = "todo"
+
+[[paper]]
+id = "moret2004"
+family = 2
+order = 5
+authors = "Moret et al."
+year = "2004"
+title = "Phylogenetic networks: modeling, reconstructibility, and accuracy."
+url = "https://doi.org/10.1109/tcbb.2004.10"
+kind = "theory"
+root = "Moret2004"
+status = "todo"
+
+[[paper]]
+id = "huson2005"
+family = 2
+order = 6
+authors = "Huson, Bryant"
+year = "2005"
+title = "Application of Phylogenetic Networks in Evolutionary Studies"
+url = "https://doi.org/10.1093/molbev/msj030"
+kind = "method"
+root = "Huson2005"
+status = "todo"
+
+[[paper]]
+id = "huynh2005"
+family = 2
+order = 7
+authors = "Huynh et al."
+year = "2005"
+title = "Constructing a Smallest Refining Galled Phylogenetic Network"
+url = "https://doi.org/10.1007/11415770_20"
+kind = "theory+algorithm"
+root = "Huynh2005"
+status = "todo"
+
+[[paper]]
+id = "gusfield2005"
+family = 2
+order = 8
+authors = "Gusfield"
+year = "2005"
+title = "Optimal, efficient reconstruction of root-unknown phylogenetic networks with constrained and structured recombination"
+url = "https://doi.org/10.1016/j.jcss.2004.12.009"
+kind = "method"
+root = "Gusfield2005"
+status = "todo"
+
+[[paper]]
+id = "nakhleh2005-reconstructing"
+family = 2
+order = 9
+authors = "Nakhleh et al."
+year = "2005"
+title = "Reconstructing phylogenetic networks using maximum parsimony"
+url = "https://doi.org/10.1109/csb.2005.47"
+kind = "theory+algorithm"
+root = "Nakhleh2005Reconstructing"
+status = "todo"
+
+[[paper]]
+id = "jansson2006-galled"
+family = 2
+order = 10
+authors = "Jansson, Nguyen, Sung"
+year = "2006"
+title = "Algorithms for Combining Rooted Triplets into a Galled Phylogenetic Network"
+url = "https://doi.org/10.1137/S0097539704446529"
+kind = "method"
+root = "Jansson2006Galled"
+status = "todo"
+
+[[paper]]
+id = "jansson2006-level1"
+family = 2
+order = 11
+authors = "Jansson, Sung"
+year = "2006"
+title = "Inferring a Level-1 Phylogenetic Network from a Dense Set of Rooted Triplets"
+url = "https://doi.org/10.1016/j.tcs.2006.06.022"
+kind = "method"
+root = "Jansson2006Level1"
+status = "todo"
+
+[[paper]]
+id = "holeung2006"
+family = 2
+order = 12
+authors = "Ho-Leung et al."
+year = "2006"
+title = "RECONSTRUCTING AN ULTRAMETRIC GALLED PHYLOGENETIC NETWORK FROM A DISTANCE MATRIX"
+url = "https://doi.org/10.1142/s0219720006002211"
+kind = "theory+algorithm"
+root = "Holeung2006"
+status = "todo"
+
+[[paper]]
+id = "willson2006"
+family = 2
+order = 13
+authors = "Willson"
+year = "2006"
+title = "Unique Reconstruction of Tree-Like Phylogenetic Networks from Distances Between Leaves"
+url = "https://doi.org/10.1007/s11538-005-9044-x"
+kind = "theory+algorithm"
+root = "Willson2006"
+status = "todo"
+
+[[paper]]
+id = "gusfield2007-efficiently"
+family = 2
+order = 14
+authors = "Gusfield, Hickerson, Eddhu"
+year = "2007"
+title = "An efficiently computed lower bound on the number of recombinations in phylogenetic networks: Theory and empirical study"
+url = "https://doi.org/10.1016/j.dam.2005.05.044"
+kind = "theory+algorithm"
+root = "Gusfield2007Efficiently"
+status = "todo"
+
+[[paper]]
+id = "jin2007"
+family = 2
+order = 15
+authors = "Jin et al."
+year = "2007"
+title = "Efficient parsimony-based methods for phylogenetic network reconstruction"
+url = "https://doi.org/10.1093/bioinformatics/btl313"
+kind = "theory+algorithm"
+root = "Jin2007"
+status = "todo"
+
+[[paper]]
+id = "willson2007"
+family = 2
+order = 16
+authors = "Willson"
+year = "2007"
+title = "Reconstruction of Some Hybrid Phylogenetic Networks with Homoplasies from Distances"
+url = "https://doi.org/10.1007/s11538-007-9232-y"
+kind = "theory+algorithm"
+root = "Willson2007"
+status = "todo"
+
+[[paper]]
+id = "althaus2008"
+family = 2
+order = 17
+authors = "Althaus, Naujoks"
+year = "2008"
+title = "Reconstructing Phylogenetic Networks with One Recombination"
+url = "https://doi.org/10.1007/978-3-540-68552-4_21"
+kind = "theory+algorithm"
+root = "Althaus2008"
+status = "todo"
+
+[[paper]]
+id = "willson2008"
+family = 2
+order = 18
+authors = "Willson"
+year = "2008"
+title = "Reconstruction of certain phylogenetic networks from the genomes at their leaves."
+url = "https://doi.org/10.1016/j.jtbi.2008.02.015"
+kind = "theory+algorithm"
+root = "Willson2008"
+status = "todo"
+
+[[paper]]
+id = "vaniersel2009"
+family = 2
+order = 19
+authors = "van Iersel et al."
+year = "2009"
+title = "Constructing Level-2 Phylogenetic Networks from Triplets"
+url = "https://doi.org/10.1109/TCBB.2009.22"
+kind = "method"
+root = "VanIersel2009"
+status = "todo"
+
+[[paper]]
+id = "to2009"
+family = 2
+order = 20
+authors = "To, Habib"
+year = "2009"
+title = "Level-k Phylogenetic Networks Are Constructable from a Dense Triplet Set in Polynomial Time"
+url = "https://doi.org/10.1007/978-3-642-02441-2_25"
+kind = "theory+algorithm"
+root = "To2009"
+status = "todo"
+
+[[paper]]
+id = "jin2009"
+family = 2
+order = 21
+authors = "Jin et al."
+year = "2009"
+title = "Parsimony score of phylogenetic networks: hardness results and a linear-time heuristic."
+url = "https://doi.org/10.1109/tcbb.2008.119"
+kind = "theory+algorithm"
+root = "Jin2009"
+status = "todo"
+
+[[paper]]
+id = "leo2009"
+family = 2
+order = 22
+authors = "Leo, Steven, Matthias"
+year = "2009"
+title = "UNIQUENESS, INTRACTABILITY AND EXACT ALGORITHMS: REFLECTIONS ON LEVEL-K PHYLOGENETIC NETWORKS"
+url = "https://doi.org/10.1142/s0219720009004308"
+kind = "theory+algorithm"
+root = "Leo2009"
+status = "todo"
+
+[[paper]]
+id = "cass"
+family = 2
+order = 23
+short = "CASS"
+authors = "van Iersel et al."
+year = "2010"
+title = "Phylogenetic Networks Do Not Need to Be Complex: Using Fewer Reticulations to Represent Conflicting Clusters"
+url = "https://doi.org/10.1093/bioinformatics/btq202"
+kind = "method"
+root = "Cass"
+status = "todo"
+
+[[paper]]
+id = "huson2010"
+family = 2
+order = 24
+authors = "Huson, Rupp, Scornavacca"
+year = "2010"
+title = "Phylogenetic Networks: Concepts, Algorithms and Applications"
+url = "https://doi.org/10.1017/CBO9780511974076"
+kind = "method"
+root = "Huson2010"
+status = "todo"
+
+[[paper]]
+id = "byrka2010"
+family = 2
+order = 25
+authors = "Byrka et al."
+year = "2010"
+title = "Worst-case optimal approximation algorithms for maximizing triplet consistency within phylogenetic networks"
+url = "https://doi.org/10.1016/j.jda.2009.01.004"
+kind = "theory+algorithm"
+root = "Byrka2010"
+status = "todo"
+
+[[paper]]
+id = "lev1athan"
+family = 2
+order = 26
+short = "LEV1ATHAN"
+authors = "Huber et al."
+year = "2011"
+title = "A Practical Algorithm for Reconstructing Level-1 Phylogenetic Networks"
+url = "https://doi.org/10.1109/TCBB.2010.17"
+kind = "method"
+root = "Lev1athan"
+status = "todo"
+
+[[paper]]
+id = "yu2011-coalescent"
+family = 2
+order = 27
+authors = "Yu et al."
+year = "2011"
+title = "Coalescent Histories on Phylogenetic Networks and Detection of Hybridization Despite Incomplete Lineage Sorting"
+url = "https://doi.org/10.1093/sysbio/syq084"
+kind = "method"
+root = "Yu2011Coalescent"
+status = "todo"
+
+[[paper]]
+id = "vaniersel2011"
+family = 2
+order = 28
+authors = "van Iersel, Kelk"
+year = "2011"
+title = "Constructing the Simplest Possible Phylogenetic Network from Triplets"
+url = "https://doi.org/10.1007/s00453-009-9333-0"
+kind = "method"
+root = "VanIersel2011"
+status = "todo"
+
+[[paper]]
+id = "michel2012"
+family = 2
+order = 29
+authors = "Michel, Thu-Hien"
+year = "2012"
+title = "Constructing a minimum phylogenetic network from a dense triplet set."
+url = "https://doi.org/10.1142/s0219720012500138"
+kind = "theory+algorithm"
+root = "Michel2012"
+status = "todo"
+
+[[paper]]
+id = "huber2012"
+family = 2
+order = 30
+authors = "Huber, Moulton"
+year = "2012"
+title = "Encoding and Constructing 1-Nested Phylogenetic Networks with Trinets"
+url = "https://doi.org/10.1007/s00453-012-9659-x"
+kind = "theory+algorithm"
+root = "Huber2012"
+status = "todo"
+
+[[paper]]
+id = "kannan2012"
+family = 2
+order = 31
+authors = "Kannan, Wheeler"
+year = "2012"
+title = "Maximum Parsimony on Phylogenetic networks"
+url = "https://doi.org/10.1186/1748-7188-7-9"
+kind = "theory+algorithm"
+root = "Kannan2012"
+status = "todo"
+
+[[paper]]
+id = "kelk2012"
+family = 2
+order = 32
+authors = "Kelk, Scornavacca, van Iersel"
+year = "2012"
+title = "On the Elusiveness of Clusters"
+url = "https://doi.org/10.1109/TCBB.2011.128"
+kind = "theory"
+root = "Kelk2012"
+status = "todo"
+
+[[paper]]
+id = "phipps2012"
+family = 2
+order = 33
+authors = "Phipps, Bereg"
+year = "2012"
+title = "Optimizing Phylogenetic Networks for Circular Split Systems"
+url = "https://doi.org/10.1109/tcbb.2011.109"
+kind = "theory+algorithm"
+root = "Phipps2012"
+status = "todo"
+
+[[paper]]
+id = "philippe2012"
+family = 2
+order = 34
+authors = "Philippe, Vincent, Christophe"
+year = "2012"
+title = "Quartets and unrooted phylogenetic networks."
+url = "https://doi.org/10.1142/s0219720012500047"
+kind = "theory"
+root = "Philippe2012"
+status = "todo"
+
+[[paper]]
+id = "willson2012"
+family = 2
+order = 35
+authors = "Willson"
+year = "2012"
+title = "Tree-average distances on certain phylogenetic networks have their weights uniquely determined"
+url = "https://doi.org/10.1186/1748-7188-7-13"
+kind = "theory"
+root = "Willson2012"
+status = "todo"
+
+[[paper]]
+id = "morozov2013"
+family = 2
+order = 36
+authors = "Morozov, Galachyants, Likhoshway"
+year = "2013"
+title = "Inferring phylogenetic networks from gene order data."
+url = "https://doi.org/10.1155/2013/503193"
+kind = "theory+algorithm"
+root = "Morozov2013"
+status = "todo"
+
+[[paper]]
+id = "willson2013"
+family = 2
+order = 37
+authors = "Willson"
+year = "2013"
+title = "Reconstruction of Certain Phylogenetic Networks from Their Tree-Average Distances"
+url = "https://doi.org/10.1007/s11538-013-9872-z"
+kind = "theory+algorithm"
+root = "Willson2013"
+status = "todo"
+
+[[paper]]
+id = "vaniersel2014"
+family = 2
+order = 38
+authors = "van Iersel, Moulton"
+year = "2014"
+title = "Trinets Encode Tree-Child and Level-2 Phylogenetic Networks"
+url = "https://doi.org/10.1007/s00285-013-0683-5"
+kind = "theory"
+root = "VanIersel2014"
+status = "todo"
+
+[[paper]]
+id = "willems2014"
+family = 2
+order = 39
+authors = "Willems, Tahiri, Makarenkov"
+year = "2014"
+title = "A New Efficient Algorithm for Inferring Explicit Hybridization Networks Following the Neighbor-Joining Principle"
+url = "https://doi.org/10.1142/S0219720014500243"
+kind = "method"
+root = "Willems2014"
+status = "todo"
+
+[[paper]]
+id = "kelk2014"
+family = 2
+order = 40
+authors = "Kelk, Scornavacca"
+year = "2014"
+title = "Constructing Minimal Phylogenetic Networks from Softwired Clusters is Fixed Parameter Tractable"
+url = "https://doi.org/10.1007/s00453-012-9708-5"
+kind = "theory+algorithm"
+root = "Kelk2014"
+status = "todo"
+
+[[paper]]
+id = "kannan2014"
+family = 2
+order = 41
+authors = "Kannan, Wheeler"
+year = "2014"
+title = "Exactly Computing the Parsimony Scores on Phylogenetic Networks Using Dynamic Programming"
+url = "https://doi.org/10.1089/cmb.2013.0134"
+kind = "theory+algorithm"
+root = "Kannan2014"
+status = "todo"
 
 [[paper]]
 id = "keijsper2014"
 family = 2
-order = 1
+order = 42
 authors = "Keijsper, Pendavingh"
 year = "2014"
 title = "Reconstructing a Phylogenetic Level-1 Network from Quartets"
@@ -307,9 +913,46 @@ root = "Keijsper2014"
 status = "todo"
 
 [[paper]]
+id = "tripnet"
+family = 2
+order = 43
+short = "TripNet"
+authors = "Poormohammadi et al."
+year = "2014"
+title = "TripNet: A Method for Constructing Rooted Phylogenetic Networks from Rooted Triplets"
+url = "https://doi.org/10.1371/journal.pone.0106531"
+kind = "method"
+root = "TripNet"
+status = "todo"
+
+[[paper]]
+id = "yu2015"
+family = 2
+order = 44
+authors = "Yu, Nakhleh"
+year = "2015"
+title = "A Distance-Based Method for Inferring Phylogenetic Networks in the Presence of Incomplete Lineage Sorting"
+url = "https://doi.org/10.1007/978-3-319-19048-8_32"
+kind = "method"
+root = "Yu2015"
+status = "todo"
+
+[[paper]]
+id = "cardona2015"
+family = 2
+order = 45
+authors = "Cardona, Pons, Rosselló"
+year = "2015"
+title = "A reconstruction problem for a class of phylogenetic networks with lateral gene transfers."
+url = "https://doi.org/10.1186/s13015-015-0059-z"
+kind = "theory+algorithm"
+root = "Cardona2015"
+status = "todo"
+
+[[paper]]
 id = "huber2015"
 family = 2
-order = 2
+order = 46
 authors = "Huber et al."
 year = "2015"
 title = "How Much Information Is Needed to Infer Reticulate Evolutionary Histories?"
@@ -319,9 +962,178 @@ root = "Huber2015"
 status = "todo"
 
 [[paper]]
+id = "fischer2015"
+family = 2
+order = 47
+authors = "Fischer et al."
+year = "2015"
+title = "On Computing the Maximum Parsimony Score of a Phylogenetic Network"
+url = "https://doi.org/10.1137/140959948"
+kind = "theory"
+root = "Fischer2015"
+status = "todo"
+
+[[paper]]
+id = "wheeler2015"
+family = 2
+order = 48
+authors = "Wheeler"
+year = "2015"
+title = "Phylogenetic network analysis as a parsimony optimization problem"
+url = "https://doi.org/10.1186/s12859-015-0675-0"
+kind = "method"
+root = "Wheeler2015"
+status = "todo"
+
+[[paper]]
+id = "pardi2015"
+family = 2
+order = 49
+authors = "Pardi, Scornavacca"
+year = "2015"
+title = "Reconstructible phylogenetic networks: do not distinguish the indistinguishable."
+url = "https://doi.org/10.1371/journal.pcbi.1004135"
+kind = "theory"
+root = "Pardi2015"
+status = "todo"
+
+[[paper]]
+id = "francis2015-treelike"
+family = 2
+order = 50
+authors = "Francis, Steel"
+year = "2015"
+title = "Tree-like reticulation networks—When do tree-like distances also support reticulate evolution?"
+url = "https://doi.org/10.1016/j.mbs.2014.10.008"
+kind = "theory"
+root = "Francis2015Treelike"
+status = "todo"
+
+[[paper]]
+id = "bordewich2016-reconstructing"
+family = 2
+order = 51
+authors = "Bordewich, Tokac"
+year = "2016"
+title = "An algorithm for reconstructing ultrametric tree-child networks from inter-taxa distances"
+url = "https://doi.org/10.1016/j.dam.2016.05.011"
+kind = "theory+algorithm"
+root = "Bordewich2016Reconstructing"
+status = "todo"
+
+[[paper]]
+id = "bordewich2016-determining"
+family = 2
+order = 52
+authors = "Bordewich, Semple"
+year = "2016"
+title = "Determining phylogenetic networks from inter-taxa distances"
+url = "https://doi.org/10.1007/s00285-015-0950-8"
+kind = "theory"
+root = "Bordewich2016Determining"
+status = "todo"
+
+[[paper]]
+id = "trilonet"
+family = 2
+order = 53
+short = "TriLoNet"
+authors = "Oldman et al."
+year = "2016"
+title = "TriLoNet: Piecing Together Small Networks to Reconstruct Reticulate Evolutionary Histories"
+url = "https://doi.org/10.1093/molbev/msw068"
+kind = "method"
+root = "TriLoNet"
+status = "todo"
+
+[[paper]]
+id = "vaniersel2017"
+family = 2
+order = 54
+authors = "van Iersel et al."
+year = "2017"
+title = "Binets: Fundamental Building Blocks for Phylogenetic Networks"
+url = "https://doi.org/10.1007/s11538-017-0275-4"
+kind = "theory+algorithm"
+root = "Vaniersel2017"
+status = "todo"
+
+[[paper]]
+id = "bordewich2017-constructing"
+family = 2
+order = 55
+authors = "Bordewich, Semple, Tokac"
+year = "2017"
+title = "Constructing Tree-Child Networks from Distance Matrices"
+url = "https://doi.org/10.1007/s00453-017-0320-6"
+kind = "theory+algorithm"
+root = "Bordewich2017Constructing"
+status = "todo"
+
+[[paper]]
+id = "gambette2017-challenge"
+family = 2
+order = 56
+authors = "Gambette, Huber, Kelk"
+year = "2017"
+title = "On the challenge of reconstructing level-1 phylogenetic networks from triplets and clusters."
+url = "https://doi.org/10.1007/s00285-016-1068-3"
+kind = "theory+algorithm"
+root = "Gambette2017Challenge"
+status = "todo"
+
+[[paper]]
+id = "bryant2017"
+family = 2
+order = 57
+authors = "Bryant et al."
+year = "2017"
+title = "On the quirks of maximum parsimony and likelihood on phylogenetic networks"
+url = "https://doi.org/10.1016/j.jtbi.2017.01.013"
+kind = "theory"
+root = "Bryant2017"
+status = "todo"
+
+[[paper]]
+id = "huber2017"
+family = 2
+order = 58
+authors = "Huber et al."
+year = "2017"
+title = "Reconstructing Phylogenetic Level-1 Networks from Nondense Binet and Trinet Sets"
+url = "https://doi.org/10.1007/s00453-015-0069-8"
+kind = "method"
+root = "Huber2017"
+status = "todo"
+
+[[paper]]
+id = "willems2018"
+family = 2
+order = 59
+authors = "Willems, Tahiri, Makarenkov"
+year = "2018"
+title = "Building Explicit Hybridization Networks Using the Maximum Likelihood and Neighbor-Joining Approaches"
+url = "https://doi.org/10.5445/KSP/1000085951/04"
+kind = "method"
+root = "Willems2018"
+status = "todo"
+
+[[paper]]
+id = "vaniersel2018-maximum"
+family = 2
+order = 60
+authors = "Van Iersel, Jones, Scornavacca"
+year = "2018"
+title = "Improved Maximum Parsimony Models for Phylogenetic Networks"
+url = "https://doi.org/10.1093/sysbio/syx094"
+kind = "method"
+root = "Vaniersel2018Maximum"
+status = "todo"
+
+[[paper]]
 id = "huber2018"
 family = 2
-order = 3
+order = 61
 authors = "Huber, Moulton, Semple, Wu"
 year = "2018"
 title = "Quarnet Inference Rules for Level-1 Networks"
@@ -331,9 +1143,33 @@ root = "Huber2018"
 status = "todo"
 
 [[paper]]
+id = "bordewich2018"
+family = 2
+order = 62
+authors = "Bordewich et al."
+year = "2018"
+title = "Recovering normal networks from shortest inter-taxa distance information"
+url = "https://doi.org/10.1007/s00285-018-1218-x"
+kind = "theory"
+root = "Bordewich2018"
+status = "todo"
+
+[[paper]]
+id = "erdos2019-class"
+family = 2
+order = 63
+authors = "Erdős, Semple, Steel"
+year = "2019"
+title = "A class of phylogenetic networks reconstructable from ancestral profiles"
+url = "https://doi.org/10.1016/j.mbs.2019.04.009"
+kind = "theory"
+root = "Erdos2019Class"
+status = "todo"
+
+[[paper]]
 id = "huebler2019"
 family = 2
-order = 4
+order = 64
 authors = "Huebler et al."
 year = "2019"
 title = "Constructing Semi-Directed Level-1 Phylogenetic Networks from Quarnets"
@@ -343,9 +1179,253 @@ root = "Huebler2019"
 status = "todo"
 
 [[paper]]
+id = "kelk2019"
+family = 2
+order = 65
+authors = "Kelk et al."
+year = "2019"
+title = "Finding a most parsimonious or likely tree in a network with respect to an alignment"
+url = "https://doi.org/10.1007/s00285-018-1282-2"
+kind = "theory+algorithm"
+root = "Kelk2019"
+status = "todo"
+
+[[paper]]
+id = "hendriksen2019"
+family = 2
+order = 66
+authors = "Hendriksen, Francis"
+year = "2019"
+title = "Tree-metrizable HGT networks"
+url = "https://doi.org/10.1016/j.mbs.2019.108283"
+kind = "theory"
+root = "Hendriksen2019"
+status = "todo"
+
+[[paper]]
+id = "nchb"
+family = 2
+order = 67
+short = "NCHB"
+authors = "Poormohammadi, Zarchi, Ghaneai"
+year = "2020"
+title = "NCHB: A method for constructing rooted phylogenetic networks from rooted triplets based on height function and binarization."
+url = "https://doi.org/10.1016/j.jtbi.2019.110144"
+kind = "theory+algorithm"
+root = "Nchb"
+status = "todo"
+
+[[paper]]
+id = "poormohammadi2020-netcombin"
+family = 2
+order = 68
+authors = "Poormohammadi, Zarchi"
+year = "2020"
+title = "Netcombin: An algorithm for constructing optimal phylogenetic network from rooted triplets."
+url = "https://doi.org/10.1371/journal.pone.0227842"
+kind = "method"
+root = "Poormohammadi2020Netcombin"
+status = "todo"
+
+[[paper]]
+id = "vaniersel2020"
+family = 2
+order = 69
+authors = "van Iersel, Moulton, Murakami"
+year = "2020"
+title = "Reconstructibility of unrooted level-k phylogenetic networks from distances"
+url = "https://doi.org/10.1016/j.aam.2020.102075"
+kind = "theory"
+root = "Vaniersel2020"
+status = "todo"
+
+[[paper]]
+id = "treeasy"
+family = 2
+order = 70
+short = "TREEasy"
+authors = "Mao et al."
+year = "2020"
+title = "TREEasy: an automated workflow to infer gene trees, species trees, and phylogenetic networks from multilocus data"
+url = "https://doi.org/10.1111/1755-0998.13149"
+kind = "method"
+root = "Treeasy"
+status = "todo"
+
+[[paper]]
+id = "vaniersel2022-trinets"
+family = 2
+order = 71
+authors = "van Iersel et al."
+year = "2022"
+title = "An Algorithm for Reconstructing Level-2 Phylogenetic Networks from Trinets"
+url = "https://doi.org/10.1016/j.ipl.2022.106300"
+kind = "method"
+root = "VanIersel2022Trinets"
+status = "todo"
+builds_on = ["vaniersel2014"]
+
+[[paper]]
+id = "semple2021"
+family = 2
+order = 72
+authors = "Semple, Toft"
+year = "2021"
+title = "Trinets Encode Orchard Phylogenetic Networks"
+url = "https://doi.org/10.1007/s00285-021-01654-7"
+kind = "theory"
+root = "Semple2021"
+status = "todo"
+
+[[paper]]
+id = "huber2022"
+family = 2
+order = 73
+authors = "Huber et al."
+year = "2022"
+title = "Level-2 networks from shortest and longest distances"
+url = "https://doi.org/10.1016/j.dam.2021.09.026"
+kind = "theory"
+root = "Huber2022"
+status = "todo"
+
+[[paper]]
+id = "yan2022"
+family = 2
+order = 74
+authors = "Yan et al."
+year = "2022"
+title = "Maximum Parsimony Inference of Phylogenetic Networks in the Presence of Polyploid Complexes"
+url = "https://doi.org/10.1093/sysbio/syab081"
+kind = "method"
+root = "Yan2022"
+status = "todo"
+
+[[paper]]
+id = "villaloboscid2023"
+family = 2
+order = 75
+authors = "Villalobos-Cid et al."
+year = "2023"
+title = "An Evolutionary Algorithm Based on Parsimony for the Multiobjective Phylogenetic Network Inference Problem"
+url = "https://doi.org/10.2139/ssrn.4327158"
+kind = "method"
+root = "Villaloboscid2023"
+status = "todo"
+
+[[paper]]
+id = "guo2023"
+family = 2
+order = 76
+authors = "Guo, Grünewald"
+year = "2023"
+title = "Lpnet: Reconstructing phylogenetic networks from distances using integer linear programming"
+url = "https://doi.org/10.1111/2041-210x.14086"
+kind = "method"
+root = "Guo2023"
+status = "todo"
+
+[[paper]]
+id = "wheeler2023"
+family = 2
+order = 77
+authors = "Wheeler, Washburn"
+year = "2023"
+title = "Parsimony optimization of phylogenetic networks"
+url = "https://doi.org/10.1111/cla.12552"
+kind = "theory+algorithm"
+root = "Wheeler2023"
+status = "todo"
+
+[[paper]]
+id = "warnow2023"
+family = 2
+order = 78
+authors = "Warnow, Evans, Nakhleh"
+year = "2023"
+title = "Progress on Constructing Phylogenetic Networks for Languages"
+url = "https://arxiv.org/abs/2306.06298"
+kind = "method"
+root = "Warnow2023"
+status = "todo"
+
+[[paper]]
+id = "xu2024"
+family = 2
+order = 79
+authors = "Xu, Ané"
+year = "2024"
+title = "A consistent least-squares criterion for calibrating edge lengths in phylogenetic networks"
+url = "https://arxiv.org/abs/2407.19343"
+kind = "theory"
+root = "Xu2024"
+status = "todo"
+
+[[paper]]
+id = "docker2024-bounding"
+family = 2
+order = 80
+authors = "Döcker, Linz, Wicke"
+year = "2024"
+title = "Bounding the Softwired Parsimony Score of a Phylogenetic Network"
+url = "https://doi.org/10.1007/s11538-024-01350-9"
+kind = "theory+algorithm"
+root = "Docker2024Bounding"
+status = "todo"
+
+[[paper]]
+id = "psa"
+family = 2
+order = 81
+short = "PSA"
+authors = "Zhang, Wang, Yu"
+year = "2024"
+title = "PSA: an effective method for predicting horizontal gene transfers through parsimonious phylogenetic networks"
+url = "https://europepmc.org/article/AGR/IND608481058"
+kind = "theory+algorithm"
+root = "Psa"
+status = "todo"
+
+[[paper]]
+id = "frohn2025-2approximation"
+family = 2
+order = 82
+authors = "Frohn, Kelk"
+year = "2025"
+title = "A 2-approximation algorithm for the softwired parsimony problem on binary, tree-child phylogenetic networks"
+url = "https://doi.org/10.1007/s10479-024-06452-0"
+kind = "theory+algorithm"
+root = "Frohn20252approximation"
+status = "todo"
+
+[[paper]]
+id = "holtgrefe2025-level2"
+family = 2
+order = 83
+authors = "Holtgrefe et al."
+year = "2025"
+title = "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances"
+url = "https://doi.org/10.1007/s11538-025-01549-4"
+kind = "theory"
+root = "Holtgrefe2025Level2"
+status = "todo"
+
+[[paper]]
+id = "lindeberg2026"
+family = 2
+order = 84
+authors = "Lindeberg et al."
+year = "2026"
+title = "Inferring DAGs and Phylogenetic Networks from Least Common Ancestors"
+url = "https://doi.org/10.1016/j.tcs.2026.116114"
+kind = "method"
+root = "Lindeberg2026"
+status = "todo"
+
+[[paper]]
 id = "frohn2025"
 family = 2
-order = 5
+order = 85
 authors = "Frohn et al."
 year = "2025"
 title = "Reconstructing Semi-Directed Level-1 Networks Using Few Quarnets"
@@ -357,7 +1437,7 @@ status = "todo"
 [[paper]]
 id = "squirrel"
 family = 2
-order = 6
+order = 86
 short = "Squirrel"
 authors = "Holtgrefe et al."
 year = "2025"
@@ -370,7 +1450,7 @@ status = "todo"
 [[paper]]
 id = "huber2025"
 family = 2
-order = 7
+order = 87
 authors = "Huber et al."
 year = "2025"
 title = "When Are Quarnets Sufficient to Reconstruct Semi-directed Phylogenetic Networks?"
@@ -383,45 +1463,21 @@ covered_by = [
 ]
 
 [[paper]]
-id = "holtgrefe2025-level2"
+id = "francis2026"
 family = 2
-order = 8
-authors = "Holtgrefe et al."
-year = "2025"
-title = "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances"
-url = "https://doi.org/10.1007/s11538-025-01549-4"
-kind = "theory"
-root = "Holtgrefe2025Level2"
-status = "todo"
-
-[[paper]]
-id = "holtgrefe2025-multirootable"
-family = 2
-order = 9
-authors = "Holtgrefe et al."
+order = 88
+authors = "Francis, Semple"
 year = "2026"
-title = "Characterizing Semi-directed Phylogenetic Networks and Their Multi-rootable Variants"
-url = "https://doi.org/10.1007/s12064-025-00453-8"
+title = "Binary normal networks without near reticulations can be reconstructed from their rooted triples"
+url = "https://doi.org/10.1007/s00285-026-02483-2"
 kind = "theory"
-root = "Holtgrefe2025Multirootable"
-status = "todo"
-
-[[paper]]
-id = "ribas2026"
-family = 2
-order = 10
-authors = "Ribas, Pons, Ané"
-year = "2026"
-title = "A μ-Distance for Semidirected Orchard Phylogenetic Networks"
-url = "https://arxiv.org/abs/2605.06243"
-kind = "theory"
-root = "Ribas2026"
+root = "Francis2026"
 status = "todo"
 
 [[paper]]
 id = "holtgrefe2026"
 family = 2
-order = 11
+order = 89
 authors = "Holtgrefe et al."
 year = "2026"
 title = "Encoding Level-3 Semi-directed Phylogenetic Networks by Quarnets and Quinnets"
@@ -430,221 +1486,10 @@ kind = "theory"
 root = "Holtgrefe2026"
 status = "todo"
 
-# Rooted reconstruction from triplets, trinets, clusters and LCA constraints
-
-[[paper]]
-id = "jansson2006-galled"
-family = 2
-order = 12
-authors = "Jansson, Nguyen, Sung"
-year = "2006"
-title = "Algorithms for Combining Rooted Triplets into a Galled Phylogenetic Network"
-url = "https://doi.org/10.1137/S0097539704446529"
-kind = "method"
-root = "Jansson2006Galled"
-status = "todo"
-
-[[paper]]
-id = "jansson2006-level1"
-family = 2
-order = 13
-authors = "Jansson, Sung"
-year = "2006"
-title = "Inferring a Level-1 Phylogenetic Network from a Dense Set of Rooted Triplets"
-url = "https://doi.org/10.1016/j.tcs.2006.06.022"
-kind = "method"
-root = "Jansson2006Level1"
-status = "todo"
-
-[[paper]]
-id = "vaniersel2009"
-family = 2
-order = 14
-authors = "van Iersel et al."
-year = "2009"
-title = "Constructing Level-2 Phylogenetic Networks from Triplets"
-url = "https://doi.org/10.1109/TCBB.2009.22"
-kind = "method"
-root = "VanIersel2009"
-status = "todo"
-
-[[paper]]
-id = "cass"
-family = 2
-order = 15
-short = "CASS"
-authors = "van Iersel et al."
-year = "2010"
-title = "Phylogenetic Networks Do Not Need to Be Complex: Using Fewer Reticulations to Represent Conflicting Clusters"
-url = "https://doi.org/10.1093/bioinformatics/btq202"
-kind = "method"
-root = "Cass"
-status = "todo"
-
-[[paper]]
-id = "vaniersel2011"
-family = 2
-order = 16
-authors = "van Iersel, Kelk"
-year = "2011"
-title = "Constructing the Simplest Possible Phylogenetic Network from Triplets"
-url = "https://doi.org/10.1007/s00453-009-9333-0"
-kind = "method"
-root = "VanIersel2011"
-status = "todo"
-
-[[paper]]
-id = "lev1athan"
-family = 2
-order = 17
-short = "LEV1ATHAN"
-authors = "Huber et al."
-year = "2011"
-title = "A Practical Algorithm for Reconstructing Level-1 Phylogenetic Networks"
-url = "https://doi.org/10.1109/TCBB.2010.17"
-kind = "method"
-root = "Lev1athan"
-status = "todo"
-
-[[paper]]
-id = "kelk2012"
-family = 2
-order = 18
-authors = "Kelk, Scornavacca, van Iersel"
-year = "2012"
-title = "On the Elusiveness of Clusters"
-url = "https://doi.org/10.1109/TCBB.2011.128"
-kind = "theory"
-root = "Kelk2012"
-status = "todo"
-
-[[paper]]
-id = "vaniersel2014"
-family = 2
-order = 19
-authors = "van Iersel, Moulton"
-year = "2014"
-title = "Trinets Encode Tree-Child and Level-2 Phylogenetic Networks"
-url = "https://doi.org/10.1007/s00285-013-0683-5"
-kind = "theory"
-root = "VanIersel2014"
-status = "todo"
-
-[[paper]]
-id = "tripnet"
-family = 2
-order = 20
-short = "TripNet"
-authors = "Poormohammadi et al."
-year = "2014"
-title = "TripNet: A Method for Constructing Rooted Phylogenetic Networks from Rooted Triplets"
-url = "https://doi.org/10.1371/journal.pone.0106531"
-kind = "method"
-root = "TripNet"
-status = "todo"
-
-[[paper]]
-id = "willems2014"
-family = 2
-order = 21
-authors = "Willems, Tahiri, Makarenkov"
-year = "2014"
-title = "A New Efficient Algorithm for Inferring Explicit Hybridization Networks Following the Neighbor-Joining Principle"
-url = "https://doi.org/10.1142/S0219720014500243"
-kind = "method"
-root = "Willems2014"
-status = "todo"
-
-[[paper]]
-id = "trilonet"
-family = 2
-order = 22
-short = "TriLoNet"
-authors = "Oldman et al."
-year = "2016"
-title = "TriLoNet: Piecing Together Small Networks to Reconstruct Reticulate Evolutionary Histories"
-url = "https://doi.org/10.1093/molbev/msw068"
-kind = "method"
-root = "TriLoNet"
-status = "todo"
-
-[[paper]]
-id = "huber2017"
-family = 2
-order = 23
-authors = "Huber et al."
-year = "2017"
-title = "Reconstructing Phylogenetic Level-1 Networks from Nondense Binet and Trinet Sets"
-url = "https://doi.org/10.1007/s00453-015-0069-8"
-kind = "method"
-root = "Huber2017"
-status = "todo"
-
-[[paper]]
-id = "willems2018"
-family = 2
-order = 24
-authors = "Willems, Tahiri, Makarenkov"
-year = "2018"
-title = "Building Explicit Hybridization Networks Using the Maximum Likelihood and Neighbor-Joining Approaches"
-url = "https://doi.org/10.5445/KSP/1000085951/04"
-kind = "method"
-root = "Willems2018"
-status = "todo"
-
-[[paper]]
-id = "semple2021"
-family = 2
-order = 25
-authors = "Semple, Toft"
-year = "2021"
-title = "Trinets Encode Orchard Phylogenetic Networks"
-url = "https://doi.org/10.1007/s00285-021-01654-7"
-kind = "theory"
-root = "Semple2021"
-status = "todo"
-
-[[paper]]
-id = "vaniersel2022-trinets"
-family = 2
-order = 26
-authors = "van Iersel et al."
-year = "2022"
-title = "An Algorithm for Reconstructing Level-2 Phylogenetic Networks from Trinets"
-url = "https://doi.org/10.1016/j.ipl.2022.106300"
-kind = "method"
-root = "VanIersel2022Trinets"
-status = "todo"
-builds_on = ["vaniersel2014"]
-
-[[paper]]
-id = "lindeberg2026"
-family = 2
-order = 27
-authors = "Lindeberg et al."
-year = "2026"
-title = "Inferring DAGs and Phylogenetic Networks from Least Common Ancestors"
-url = "https://doi.org/10.1016/j.tcs.2026.116114"
-kind = "method"
-root = "Lindeberg2026"
-status = "todo"
-
-[[paper]]
-id = "ebert2026-constraints"
-family = 2
-order = 28
-authors = "Ebert, Hellmuth"
-year = "2026"
-title = "Inferring Phylogenetic Networks from Required and Forbidden LCA-Constraints"
-url = "https://arxiv.org/abs/2605.03827"
-kind = "method"
-root = "Ebert2026Constraints"
-status = "todo"
-
 [[paper]]
 id = "hellmuth2026"
 family = 2
-order = 29
+order = 90
 authors = "Hellmuth, Lindeberg, Moulton"
 year = "2026"
 title = "Encoding Phylogenetic Networks with Least Common Ancestor Constraints"
@@ -654,9 +1499,33 @@ root = "Hellmuth2026"
 status = "todo"
 
 [[paper]]
+id = "hgt-distance-realization"
+family = 2
+order = 91
+authors = "random-notes contributors"
+year = "2026"
+title = "How many horizontal transfers can a tree distance hide? Universal realization and reconstruction from multilocus data"
+url = "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/hgt-distance-realization/paper.tex"
+kind = "theory+algorithm"
+root = "HgtDistanceRealization"
+status = "todo"
+
+[[paper]]
+id = "ebert2026-constraints"
+family = 2
+order = 92
+authors = "Ebert, Hellmuth"
+year = "2026"
+title = "Inferring Phylogenetic Networks from Required and Forbidden LCA-Constraints"
+url = "https://arxiv.org/abs/2605.03827"
+kind = "method"
+root = "Ebert2026Constraints"
+status = "todo"
+
+[[paper]]
 id = "ebert2026-triples"
 family = 2
-order = 30
+order = 93
 authors = "Ebert, Lindeberg, Hellmuth"
 year = "2026"
 title = "Novel Triple-Based Problems for the Construction of Phylogenetic Networks via Least Common Ancestors"
@@ -665,14 +1534,161 @@ kind = "method"
 root = "Ebert2026Triples"
 status = "todo"
 
+[[paper]]
+id = "frohn2026-parental"
+family = 2
+order = 94
+authors = "Frohn"
+year = "2026"
+title = "The parental parsimony problem on binary, tree-child phylogenetic networks"
+url = "https://doi.org/10.2139/ssrn.7070483"
+kind = "theory+algorithm"
+root = "Frohn2026Parental"
+status = "todo"
+
+[[paper]]
+id = "trimounet"
+family = 2
+order = 95
+short = "TriMouNet"
+authors = "Mao, Grünewald"
+year = "2026"
+title = "TriMouNet: An Algorithm for Inferring Level-1 Phylogenetic Networks from Multi-Locus Gene Tree Distributions"
+url = "https://doi.org/10.64898/2026.02.14.705539"
+kind = "method"
+root = "Trimounet"
+status = "todo"
+
 # ---------------------------------------------------------------------------------------------
 # 3. Reconstruction and reconciliation from multiple input trees
 # ---------------------------------------------------------------------------------------------
 
 [[paper]]
-id = "wu2013"
+id = "bereg2005"
 family = 3
 order = 1
+authors = "Bereg, Bean"
+year = "2005"
+title = "Constructing phylogenetic networks from trees"
+url = "https://doi.org/10.1109/bibe.2005.19"
+kind = "method"
+root = "Bereg2005"
+status = "todo"
+
+[[paper]]
+id = "huber2006"
+family = 3
+order = 2
+authors = "Huber, Moulton"
+year = "2006"
+title = "Phylogenetic networks from multi-labelled trees"
+url = "https://doi.org/10.1007/s00285-005-0365-z"
+kind = "method"
+root = "Huber2006"
+status = "todo"
+
+[[paper]]
+id = "bordewich2007-reduction"
+family = 3
+order = 3
+authors = "Bordewich et al."
+year = "2007"
+title = "A Reduction Algorithm for Computing The Hybridization Number of Two Trees"
+url = "https://doi.org/10.1177/117693430700300017"
+kind = "method"
+root = "Bordewich2007Reduction"
+status = "todo"
+
+[[paper]]
+id = "bordewich2007-computing"
+family = 3
+order = 4
+authors = "Bordewich, Semple"
+year = "2007"
+title = "Computing the Hybridization Number of Two Phylogenetic Trees Is Fixed-Parameter Tractable"
+url = "https://doi.org/10.1109/tcbb.2007.1019"
+kind = "theory+algorithm"
+root = "Bordewich2007Computing"
+status = "todo"
+
+[[paper]]
+id = "phylonet"
+family = 3
+order = 5
+short = "PhyloNet"
+authors = "Than, Ruths, Nakhleh"
+year = "2008"
+title = "PhyloNet: a software package for analyzing and reconstructing reticulate evolutionary relationships"
+url = "https://doi.org/10.1186/1471-2105-9-322"
+kind = "method"
+root = "Phylonet"
+status = "todo"
+
+[[paper]]
+id = "libeskindhadas2009"
+family = 3
+order = 6
+authors = "Libeskind-Hadas, Charleston"
+year = "2009"
+title = "On the Computational Complexity of the Reticulate Cophylogeny Reconstruction Problem"
+url = "https://doi.org/10.1089/cmb.2008.0084"
+kind = "theory"
+root = "Libeskindhadas2009"
+status = "todo"
+
+[[paper]]
+id = "ovadia2011"
+family = 3
+order = 7
+authors = "Ovadia et al."
+year = "2011"
+title = "The Cophylogeny Reconstruction Problem Is NP-Complete"
+url = "https://doi.org/10.1089/cmb.2009.0240"
+kind = "theory"
+root = "Ovadia2011"
+status = "todo"
+
+[[paper]]
+id = "murpar"
+family = 3
+order = 8
+short = "MURPAR"
+authors = "Park, Nakhleh"
+year = "2012"
+title = "MURPAR: A Fast Heuristic for Inferring Parsimonious Phylogenetic Networks from Multiple Gene Trees"
+url = "https://doi.org/10.1007/978-3-642-30191-9_20"
+kind = "method"
+root = "Murpar"
+status = "todo"
+
+[[paper]]
+id = "kelk2012-fixed"
+family = 3
+order = 9
+authors = "Kelk, Scornavacca"
+year = "2012"
+title = "Towards the fixed parameter tractability of constructing minimal phylogenetic networks from arbitrary sets of nonbinary trees"
+url = "https://arxiv.org/abs/1207.7034"
+kind = "theory+algorithm"
+root = "Kelk2012Fixed"
+status = "todo"
+
+[[paper]]
+id = "piovesan2013"
+family = 3
+order = 10
+authors = "Piovesan, Kelk"
+year = "2013"
+title = "A Simple Fixed Parameter Tractable Algorithm for Computing the Hybridization Number of Two (Not Necessarily Binary) Trees"
+url = "https://doi.org/10.1109/tcbb.2012.134"
+kind = "theory+algorithm"
+root = "Piovesan2013"
+status = "todo"
+
+[[paper]]
+id = "wu2013"
+family = 3
+order = 11
 authors = "Wu"
 year = "2013"
 title = "An Algorithm for Constructing Parsimonious Hybridization Networks with Multiple Phylogenetic Trees"
@@ -682,9 +1698,94 @@ root = "Wu2013"
 status = "todo"
 
 [[paper]]
+id = "bimlr"
+family = 3
+order = 12
+short = "BIMLR"
+authors = "Wang et al."
+year = "2013"
+title = "BIMLR: A method for constructing rooted phylogenetic networks from rooted phylogenetic trees"
+url = "https://doi.org/10.1016/j.gene.2013.06.036"
+kind = "method"
+root = "Bimlr"
+status = "todo"
+
+[[paper]]
+id = "humphries2013-cherry"
+family = 3
+order = 13
+authors = "Humphries, Linz, Semple"
+year = "2013"
+title = "Cherry Picking: A Characterization of the Temporal Hybridization Number for a Set of Phylogenies"
+url = "https://doi.org/10.1007/s11538-013-9874-x"
+kind = "theory"
+root = "Humphries2013Cherry"
+status = "todo"
+
+[[paper]]
+id = "humphries2013-complexity"
+family = 3
+order = 14
+authors = "Humphries, Linz, Semple"
+year = "2013"
+title = "On the complexity of computing the temporal hybridization number for two phylogenies"
+url = "https://doi.org/10.1016/j.dam.2012.11.022"
+kind = "theory+algorithm"
+root = "Humphries2013Complexity"
+status = "todo"
+
+[[paper]]
+id = "yu2013"
+family = 3
+order = 15
+authors = "Yu, Barnett, Nakhleh"
+year = "2013"
+title = "Parsimonious Inference of Hybridization in the Presence of Incomplete Lineage Sorting"
+url = "https://doi.org/10.1093/sysbio/syt037"
+kind = "method"
+root = "Yu2013"
+status = "todo"
+
+[[paper]]
+id = "wang2014"
+family = 3
+order = 16
+authors = "Wang"
+year = "2014"
+title = "A new algorithm to construct phylogenetic networks from trees"
+url = "https://doi.org/10.4238/2014.march.6.4"
+kind = "theory+algorithm"
+root = "Wang2014"
+status = "todo"
+
+[[paper]]
+id = "vaniersel2014-practical"
+family = 3
+order = 17
+authors = "van Iersel et al."
+year = "2014"
+title = "A practical approximation algorithm for solving massive instances of hybridization number for binary and nonbinary trees"
+url = "https://doi.org/10.1186/1471-2105-15-127"
+kind = "theory+algorithm"
+root = "Vaniersel2014Practical"
+status = "todo"
+
+[[paper]]
+id = "li2014"
+family = 3
+order = 18
+authors = "Li"
+year = "2014"
+title = "Fixed-Parameter Algorithm for Hybridization Number of Two Multifurcating Trees"
+url = "https://www.semanticscholar.org/paper/a25db09a8961cb37e1d9aa5c3f2d4b11383fdf62"
+kind = "theory+algorithm"
+root = "Li2014"
+status = "todo"
+
+[[paper]]
 id = "albrecht2015"
 family = 3
-order = 2
+order = 19
 authors = "Albrecht"
 year = "2015"
 title = "Computing All Hybridization Networks for Multiple Binary Phylogenetic Input Trees"
@@ -694,9 +1795,21 @@ root = "Albrecht2015"
 status = "todo"
 
 [[paper]]
+id = "to2015"
+family = 3
+order = 20
+authors = "To, Scornavacca"
+year = "2015"
+title = "Efficient algorithms for reconciling gene trees and species networks via duplication and loss events"
+url = "https://doi.org/10.1186/1471-2164-16-s10-s6"
+kind = "method"
+root = "To2015"
+status = "todo"
+
+[[paper]]
 id = "mirzaei2016"
 family = 3
-order = 3
+order = 21
 authors = "Mirzaei, Wu"
 year = "2016"
 title = "Fast Construction of Near Parsimonious Hybridization Networks for Multiple Phylogenetic Trees"
@@ -707,9 +1820,33 @@ status = "todo"
 builds_on = ["wu2013"]
 
 [[paper]]
+id = "oberprieler2017"
+family = 3
+order = 22
+authors = "Oberprieler et al."
+year = "2017"
+title = "A permutation approach for inferring species networks from gene trees in polyploid complexes by minimising deep coalescences"
+url = "https://doi.org/10.1111/2041-210x.12694"
+kind = "method"
+root = "Oberprieler2017"
+status = "todo"
+
+[[paper]]
+id = "huson2018"
+family = 3
+order = 23
+authors = "Huson, Linz"
+year = "2018"
+title = "Autumn Algorithm—Computation of Hybridization Networks for Realistic Phylogenetic Trees"
+url = "https://doi.org/10.1109/tcbb.2016.2537326"
+kind = "method"
+root = "Huson2018"
+status = "todo"
+
+[[paper]]
 id = "markin2019"
 family = 3
-order = 4
+order = 24
 authors = "Markin, Eulenstein"
 year = "2019"
 title = "Consensus Clusters in Robinson–Foulds Reticulation Networks"
@@ -719,21 +1856,57 @@ root = "Markin2019"
 status = "todo"
 
 [[paper]]
-id = "vaniersel2019"
+id = "hellmuth2019"
 family = 3
-order = 5
-authors = "Murakami et al."
+order = 25
+authors = "Hellmuth, Huber, Moulton"
 year = "2019"
-title = "Reconstructing Tree-Child Networks from Reticulate-Edge-Deleted Subnetworks"
-url = "https://doi.org/10.1007/s11538-019-00641-w"
-kind = "theory"
-root = "VanIersel2019"
+title = "Reconciling event-labeled gene trees with MUL-trees and species networks"
+url = "https://doi.org/10.1007/s00285-019-01414-8"
+kind = "method"
+root = "Hellmuth2019"
+status = "todo"
+
+[[paper]]
+id = "du2019"
+family = 3
+order = 26
+authors = "Du, Ogilvie, Nakhleh"
+year = "2019"
+title = "Unifying Gene Duplication, Loss, and Coalescence on Phylogenetic Networks"
+url = "https://doi.org/10.1007/978-3-030-20242-2_4"
+kind = "method"
+root = "Du2019"
+status = "todo"
+
+[[paper]]
+id = "wawerka2021"
+family = 3
+order = 27
+authors = "Wawerka et al."
+year = "2021"
+title = "Conflict Resolution Algorithms for Deep Coalescence Phylogenetic Networks"
+url = "https://doi.org/10.4230/lipics.wabi.2021.17"
+kind = "method"
+root = "Wawerka2021"
+status = "todo"
+
+[[paper]]
+id = "lemay2022"
+family = 3
+order = 28
+authors = "LeMay, Libeskind-Hadas, Wu"
+year = "2022"
+title = "A Polynomial-Time Algorithm for Minimizing the Deep Coalescence Cost for Level-1 Species Networks"
+url = "https://doi.org/10.1109/tcbb.2021.3105922"
+kind = "theory+algorithm"
+root = "Lemay2022"
 status = "todo"
 
 [[paper]]
 id = "vaniersel2022-fpt"
 family = 3
-order = 6
+order = 29
 authors = "van Iersel et al."
 year = "2022"
 title = "A Practical Fixed-Parameter Algorithm for Constructing Tree-Child Networks from Multiple Binary Trees"
@@ -743,9 +1916,33 @@ root = "VanIersel2022Fpt"
 status = "todo"
 
 [[paper]]
+id = "wawerka2022"
+family = 3
+order = 30
+authors = "Wawerka et al."
+year = "2022"
+title = "Embedding gene trees into phylogenetic networks by conflict resolution algorithms"
+url = "https://doi.org/10.1186/s13015-022-00218-8"
+kind = "method"
+root = "Wawerka2022"
+status = "todo"
+
+[[paper]]
+id = "borst2022"
+family = 3
+order = 31
+authors = "Borst et al."
+year = "2022"
+title = "New FPT Algorithms for Finding the Temporal Hybridization Number for Sets of Phylogenetic Trees"
+url = "https://doi.org/10.1007/s00453-022-00946-8"
+kind = "theory+algorithm"
+root = "Borst2022"
+status = "todo"
+
+[[paper]]
 id = "rfnet2"
 family = 3
-order = 7
+order = 32
 short = "RF-Net 2"
 authors = "Markin et al."
 year = "2022"
@@ -758,7 +1955,7 @@ status = "todo"
 [[paper]]
 id = "treeknit"
 family = 3
-order = 8
+order = 33
 short = "TreeKnit"
 authors = "Barrat-Charlaix, Vaughan, Neher"
 year = "2022"
@@ -771,7 +1968,7 @@ status = "todo"
 [[paper]]
 id = "alts"
 family = 3
-order = 9
+order = 34
 short = "ALTS"
 authors = "Zhang et al."
 year = "2023"
@@ -782,9 +1979,21 @@ root = "Alts"
 status = "todo"
 
 [[paper]]
+id = "huber2023-computing"
+family = 3
+order = 35
+authors = "Huber, Moulton, Spillner"
+year = "2023"
+title = "Computing consensus networks for collections of 1-nested phylogenetic networks"
+url = "https://doi.org/10.7155/jgaa.00633"
+kind = "theory+algorithm"
+root = "Huber2023Computing"
+status = "todo"
+
+[[paper]]
 id = "bernardini2023"
 family = 3
-order = 10
+order = 36
 authors = "Bernardini et al."
 year = "2023"
 title = "Constructing Phylogenetic Networks via Cherry Picking and Machine Learning"
@@ -796,7 +2005,7 @@ status = "todo"
 [[paper]]
 id = "fhynch"
 family = 3
-order = 11
+order = 37
 short = "FHyNCH"
 authors = "Bernardini et al."
 year = "2024"
@@ -808,9 +2017,57 @@ status = "todo"
 builds_on = ["bernardini2023"]
 
 [[paper]]
+id = "lin2024"
+family = 3
+order = 38
+authors = "Lin et al."
+year = "2024"
+title = "The Number and Pattern of Viral Genomic Reassortments are not Necessarily Identifiable from Segment Trees."
+url = "https://doi.org/10.1093/molbev/msae078"
+kind = "theory"
+root = "Lin2024"
+status = "todo"
+
+[[paper]]
+id = "bulteau2024"
+family = 3
+order = 39
+authors = "Bulteau, Zhang"
+year = "2024"
+title = "The Tree-Child Network Problem for Line Trees and the Shortest Common Supersequences for Permutations"
+url = "https://doi.org/10.1016/j.jcss.2024.103546"
+kind = "theory+algorithm"
+root = "Bulteau2024"
+status = "todo"
+
+[[paper]]
+id = "huber2025-cherry"
+family = 3
+order = 40
+authors = "Huber, Linz, Moulton"
+year = "2025"
+title = "Cherry picking in forests: A new characterization for the unrooted hybrid number of two phylogenetic trees"
+url = "https://doi.org/10.46298/dmtcs.11633"
+kind = "theory+algorithm"
+root = "Huber2025Cherry"
+status = "todo"
+
+[[paper]]
+id = "hao2025"
+family = 3
+order = 41
+authors = "Hao, Zhang, Wang"
+year = "2025"
+title = "Stnet: an Efficient Framework for Phylogenetic Network Construction Via Supertree-Based Clustering"
+url = "https://doi.org/10.1109/bibm66473.2025.11355981"
+kind = "method"
+root = "Hao2025"
+status = "todo"
+
+[[paper]]
 id = "phylofusion"
 family = 3
-order = 12
+order = 42
 short = "PhyloFusion"
 authors = "Zhang, Cetinkaya, Huson"
 year = "2026"
@@ -825,21 +2082,106 @@ status = "todo"
 # ---------------------------------------------------------------------------------------------
 
 [[paper]]
-id = "yu2013"
+id = "jin2006"
 family = 4
 order = 1
-authors = "Yu, Barnett, Nakhleh"
-year = "2013"
-title = "Parsimonious Inference of Hybridization in the Presence of Incomplete Lineage Sorting"
-url = "https://doi.org/10.1093/sysbio/syt037"
+authors = "Jin et al."
+year = "2006"
+title = "Maximum likelihood of phylogenetic networks"
+url = "https://doi.org/10.1093/bioinformatics/btl452"
+kind = "theory"
+root = "Jin2006"
+status = "todo"
+
+[[paper]]
+id = "morin2006"
+family = 4
+order = 2
+authors = "Morin, Moret"
+year = "2006"
+title = "N et G en : generating phylogenetic networks with diploid hybrids"
+url = "https://doi.org/10.1093/bioinformatics/btl191"
 kind = "method"
-root = "Yu2013"
+root = "Morin2006"
+status = "todo"
+
+[[paper]]
+id = "meng2009"
+family = 4
+order = 3
+authors = "Meng, Kubatko"
+year = "2009"
+title = "Detecting hybrid speciation in the presence of incomplete lineage sorting using gene tree incongruence: A model"
+url = "https://doi.org/10.1016/j.tpb.2008.10.004"
+kind = "theory+algorithm"
+root = "Meng2009"
+status = "todo"
+
+[[paper]]
+id = "sagi2009"
+family = 4
+order = 4
+authors = "Sagi, Tamir"
+year = "2009"
+title = "THE NET-HMM APPROACH: PHYLOGENETIC NETWORK INFERENCE BY COMBINING MAXIMUM LIKELIHOOD AND HIDDEN MARKOV MODELS"
+url = "https://doi.org/10.1142/s021972000900428x"
+kind = "theory+algorithm"
+root = "Sagi2009"
+status = "todo"
+
+[[paper]]
+id = "gerard2011"
+family = 4
+order = 5
+authors = "Gerard, Gibbs, Kubatko"
+year = "2011"
+title = "Estimating hybridization in the presence of coalescence using phylogenetic intraspecific sampling"
+url = "https://doi.org/10.1186/1471-2148-11-291"
+kind = "method"
+root = "Gerard2011"
+status = "todo"
+
+[[paper]]
+id = "jml"
+family = 4
+order = 6
+short = "JML"
+authors = "Simon"
+year = "2012"
+title = "JML: testing hybridization from species trees"
+url = "https://doi.org/10.1111/j.1755-0998.2011.03065.x"
+kind = "method"
+root = "Jml"
+status = "todo"
+
+[[paper]]
+id = "yu2012"
+family = 4
+order = 7
+authors = "Yu, Degnan, Nakhleh"
+year = "2012"
+title = "The Probability of a Gene Tree Topology within a Phylogenetic Network with Applications to Hybridization Detection"
+url = "https://doi.org/10.1371/journal.pgen.1002660"
+kind = "theory+algorithm"
+root = "Yu2012"
+status = "todo"
+
+[[paper]]
+id = "jones2013"
+family = 4
+order = 8
+authors = "Jones, Sagitov, Oxelman"
+year = "2013"
+title = "Statistical Inference of Allopolyploid Species Networks in the Presence of Incomplete Lineage Sorting"
+url = "https://doi.org/10.1093/sysbio/syt012"
+kind = "method"
+root = "Jones2013"
 status = "todo"
 
 [[paper]]
 id = "yu2014"
 family = 4
-order = 2
+order = 9
 authors = "Yu et al."
 year = "2014"
 title = "Maximum Likelihood Inference of Reticulate Evolutionary Histories"
@@ -851,7 +2193,7 @@ status = "todo"
 [[paper]]
 id = "phylonet-mpl"
 family = 4
-order = 3
+order = 10
 short = "PhyloNet-MPL"
 authors = "Yu, Nakhleh"
 year = "2015"
@@ -862,21 +2204,34 @@ root = "PhylonetMpl"
 status = "todo"
 
 [[paper]]
-id = "yu2015"
+id = "hybrid-lambda"
 family = 4
-order = 4
-authors = "Yu, Nakhleh"
+order = 11
+short = "Hybrid-Lambda"
+authors = "Zhu et al."
 year = "2015"
-title = "A Distance-Based Method for Inferring Phylogenetic Networks in the Presence of Incomplete Lineage Sorting"
-url = "https://doi.org/10.1007/978-3-319-19048-8_32"
+title = "Hybrid-Lambda: simulation of multiple merger and Kingman gene genealogies in species networks and species trees"
+url = "https://doi.org/10.1186/s12859-015-0721-y"
 kind = "method"
-root = "Yu2015"
+root = "HybridLambda"
+status = "todo"
+
+[[paper]]
+id = "nguyen2015"
+family = 4
+order = 12
+authors = "Nguyen, Roos"
+year = "2015"
+title = "Likelihood-Based Inference of Phylogenetic Networks from Sequence Data by PhyloDAG"
+url = "https://doi.org/10.1007/978-3-319-21233-3_10"
+kind = "method"
+root = "Nguyen2015"
 status = "todo"
 
 [[paper]]
 id = "wen2016"
 family = 4
-order = 5
+order = 13
 authors = "Wen, Yu, Nakhleh"
 year = "2016"
 title = "Bayesian Inference of Reticulate Phylogenies Under the Multispecies Network Coalescent"
@@ -886,9 +2241,45 @@ root = "Wen2016"
 status = "todo"
 
 [[paper]]
+id = "jones2017-bayesian"
+family = 4
+order = 14
+authors = "Jones"
+year = "2017"
+title = "Bayesian phylogenetic analysis for diploid and allotetraploid species networks"
+url = "https://doi.org/10.1101/129361"
+kind = "method"
+root = "Jones2017Bayesian"
+status = "todo"
+
+[[paper]]
+id = "zhu2018"
+family = 4
+order = 15
+authors = "Zhu et al."
+year = "2018"
+title = "Bayesian Inference of Phylogenetic Networks from Bi-allelic Genetic Markers"
+url = "https://doi.org/10.1371/journal.pcbi.1005932"
+kind = "method"
+root = "Zhu2018"
+status = "todo"
+
+[[paper]]
+id = "zhang2018"
+family = 4
+order = 16
+authors = "Zhang et al."
+year = "2018"
+title = "Bayesian Inference of Species Networks from Multilocus Sequence Data"
+url = "https://doi.org/10.1093/molbev/msx307"
+kind = "method"
+root = "Zhang2018"
+status = "todo"
+
+[[paper]]
 id = "wen2018"
 family = 4
-order = 6
+order = 17
 authors = "Wen, Nakhleh"
 year = "2018"
 title = "Coestimating Reticulate Phylogenies and Gene Trees from Multilocus Sequence Data"
@@ -899,33 +2290,9 @@ status = "todo"
 builds_on = ["wen2016"]
 
 [[paper]]
-id = "zhang2018"
-family = 4
-order = 7
-authors = "Zhang et al."
-year = "2018"
-title = "Bayesian Inference of Species Networks from Multilocus Sequence Data"
-url = "https://doi.org/10.1093/molbev/msx307"
-kind = "method"
-root = "Zhang2018"
-status = "todo"
-
-[[paper]]
-id = "zhu2018"
-family = 4
-order = 8
-authors = "Zhu et al."
-year = "2018"
-title = "Bayesian Inference of Phylogenetic Networks from Bi-allelic Genetic Markers"
-url = "https://doi.org/10.1371/journal.pcbi.1005932"
-kind = "method"
-root = "Zhu2018"
-status = "todo"
-
-[[paper]]
 id = "fastnet"
 family = 4
-order = 9
+order = 18
 short = "FastNet"
 authors = "Hejase et al."
 year = "2018"
@@ -936,9 +2303,81 @@ root = "FastNet"
 status = "todo"
 
 [[paper]]
+id = "degnan2018"
+family = 4
+order = 19
+authors = "Degnan"
+year = "2018"
+title = "Modeling Hybridization Under the Network Multispecies Coalescent"
+url = "https://doi.org/10.1093/sysbio/syy040"
+kind = "theory+algorithm"
+root = "Degnan2018"
+status = "todo"
+
+[[paper]]
+id = "zhu2019"
+family = 4
+order = 20
+authors = "Zhu et al."
+year = "2019"
+title = "A divide-and-conquer method for scalable phylogenetic network inference from multilocus data"
+url = "https://doi.org/10.1093/bioinformatics/btz359"
+kind = "method"
+root = "Zhu2019"
+status = "todo"
+
+[[paper]]
+id = "hibbins2019"
+family = 4
+order = 21
+authors = "Hibbins, Hahn"
+year = "2019"
+title = "The Timing and Direction of Introgression Under the Multispecies Network Coalescent"
+url = "https://doi.org/10.1534/genetics.118.301831"
+kind = "method"
+root = "Hibbins2019"
+status = "todo"
+
+[[paper]]
+id = "flouri2020"
+family = 4
+order = 22
+authors = "Flouri et al."
+year = "2020"
+title = "A Bayesian Implementation of the Multispecies Coalescent Model with Introgression for Phylogenomic Analysis."
+url = "https://doi.org/10.1093/molbev/msz296"
+kind = "theory+algorithm"
+root = "Flouri2020"
+status = "todo"
+
+[[paper]]
+id = "cai2020"
+family = 4
+order = 23
+authors = "Cai, Ané"
+year = "2020"
+title = "Assessing the fit of the multi-species network coalescent to multi-locus data"
+url = "https://doi.org/10.1093/bioinformatics/btaa863"
+kind = "method"
+root = "Cai2020"
+status = "todo"
+
+[[paper]]
+id = "solislemus2020"
+family = 4
+order = 24
+authors = "Solis-Lemus, Coen, Ane"
+year = "2020"
+title = "On the Identifiability of Phylogenetic Networks under a Pseudolikelihood model"
+url = "https://arxiv.org/abs/2010.01758"
+kind = "theory"
+root = "Solislemus2020"
+status = "todo"
+
+[[paper]]
 id = "snappnet"
 family = 4
-order = 10
+order = 25
 short = "SnappNet"
 authors = "Rabier et al."
 year = "2021"
@@ -951,7 +2390,7 @@ status = "todo"
 [[paper]]
 id = "allman2022"
 family = 4
-order = 11
+order = 26
 authors = "Allman, Baños, Rhodes"
 year = "2022"
 title = "Identifiability of Species Network Topologies from Genomic Sequences Using the LogDet Distance"
@@ -967,7 +2406,7 @@ covered_by = [
 [[paper]]
 id = "netrax"
 family = 4
-order = 12
+order = 27
 short = "NetRAX"
 authors = "Lutteropp et al."
 year = "2022"
@@ -978,9 +2417,59 @@ root = "NetRax"
 status = "todo"
 
 [[paper]]
+id = "phylocoalsimulations"
+family = 4
+order = 28
+short = "PhyloCoalSimulations"
+authors = "Fogg, Allman, Ané"
+year = "2023"
+title = "PhyloCoalSimulations: A Simulator for Network Multispecies Coalescent Models, Including a New Extension for the Inheritance of Gene Flow"
+url = "https://doi.org/10.1093/sysbio/syad030"
+kind = "method"
+root = "Phylocoalsimulations"
+status = "todo"
+
+[[paper]]
+id = "siphynetwork"
+family = 4
+order = 29
+short = "SiPhyNetwork"
+authors = "Justison, Solis-Lemus, Heath"
+year = "2023"
+title = "SiPhyNetwork : An R package for simulating phylogenetic networks"
+url = "https://doi.org/10.1111/2041-210x.14116"
+kind = "method"
+root = "Siphynetwork"
+status = "todo"
+
+[[paper]]
+id = "peng2024"
+family = 4
+order = 30
+authors = "Peng, Kong, Kubatko"
+year = "2024"
+title = "A Likelihood Ratio Test for Hybridization Under the Multispecies Coalescent"
+url = "https://doi.org/10.18061/bssb.v3i2.9560"
+kind = "method"
+root = "Peng2024"
+status = "todo"
+
+[[paper]]
+id = "mitchell2025"
+family = 4
+order = 31
+authors = "Mitchell, Holland"
+year = "2025"
+title = "Convergence-Divergence Models: Generalizations of Phylogenetic Trees Modeling Gene Flow Over Time"
+url = "https://doi.org/10.1007/s11538-025-01565-4"
+kind = "theory+algorithm"
+root = "Mitchell2025"
+status = "todo"
+
+[[paper]]
 id = "phynest"
 family = 4
-order = 13
+order = 32
 short = "PhyNEST"
 authors = "Kong, Swofford, Kubatko"
 year = "2025"
@@ -988,6 +2477,42 @@ title = "Inference of Phylogenetic Networks from Sequence Data Using Composite L
 url = "https://doi.org/10.1093/sysbio/syae054"
 kind = "method"
 root = "PhyNest"
+status = "todo"
+
+[[paper]]
+id = "teo2025"
+family = 4
+order = 33
+authors = "Teo, Bastide, Ané"
+year = "2025"
+title = "Leveraging graphical model techniques to study evolution on phylogenetic networks"
+url = "https://doi.org/10.1098/rstb.2023.0310"
+kind = "theory+algorithm"
+root = "Teo2025"
+status = "todo"
+
+[[paper]]
+id = "rabier2026"
+family = 4
+order = 34
+authors = "Rabier, Berry, Glaszmann"
+year = "2026"
+title = "A hybrid approach combining a phylogenetic method and Approximate Bayesian Computation Random Forest for phylogenetic network inference: application to the rice domestication process in Asia"
+url = "https://doi.org/10.64898/2026.07.13.738130"
+kind = "method"
+root = "Rabier2026"
+status = "todo"
+
+[[paper]]
+id = "vaniersel2026-metropolishastings"
+family = 4
+order = 35
+authors = "van Iersel et al."
+year = "2026"
+title = "Metropolis-Hastings Sampling of Phylogenetic Networks: Correcting for Symmetries"
+url = "https://arxiv.org/abs/2608.12430"
+kind = "method"
+root = "Vaniersel2026Metropolishastings"
 status = "todo"
 
 # ---------------------------------------------------------------------------------------------
@@ -1025,9 +2550,50 @@ uses = ["lean4-phylo-tree-of-blobs"]
 builds_on = ["allman2023"]
 
 [[paper]]
-id = "tob-qmc"
+id = "rhodes2025"
 family = 5
 order = 3
+authors = "Rhodes et al."
+year = "2025"
+title = "Identifying circular orders for blobs in phylogenetic networks"
+url = "https://doi.org/10.1016/j.aam.2024.102804"
+kind = "theory"
+root = "Rhodes2025"
+status = "todo"
+uses = ["lean4-phylo-tree-of-blobs"]
+
+[[paper]]
+id = "wicke2026"
+family = 5
+order = 4
+authors = "Wicke et al."
+year = "2026"
+title = "Consensus Methods for Trees of Blobs and Level-1 Phylogenetic Networks"
+url = "https://doi.org/10.64898/2026.10.31.763369"
+kind = "method"
+root = "Wicke2026"
+status = "todo"
+uses = ["lean4-phylo-tree-of-blobs"]
+note = "Its full-network results only: results that stop at the tree of blobs are out of scope"
+
+[[paper]]
+id = "mscquartets3"
+family = 5
+order = 5
+short = "MSCquartets 3.3"
+authors = "Rhodes et al."
+year = "2026"
+title = "MSCquartets 3.3: Fast Inference of Species Networks and Trees of Blobs under the Multispecies Coalescent"
+url = "https://doi.org/10.1093/bioinformatics/btag775"
+kind = "theory+algorithm"
+root = "Mscquartets3"
+status = "todo"
+uses = ["lean4-phylo-tree-of-blobs"]
+
+[[paper]]
+id = "tob-qmc"
+family = 5
+order = 6
 short = "TOB-QMC"
 authors = "Dai, Han, Molloy"
 year = "2026"
@@ -1043,7 +2609,7 @@ builds_on = ["allman2023", "tinnik"]
 [[paper]]
 id = "ectoblob"
 family = 5
-order = 4
+order = 7
 short = "ECToBlob"
 authors = "Rhodes, Allman, Ané, Baños"
 year = "2026"
