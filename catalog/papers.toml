@@ -30,6 +30,8 @@
 #               before the paper's inventory; its Phase 1 completes the list here
 #   covered_by  what is already formalized, and where
 #   note        anything else
+#   landmark    true for a landmark of the field, on the maintainer's catalogue's shorter route
+#               through it
 
 [[family]]
 id = 1
@@ -68,6 +70,7 @@ url = "https://doi.org/10.1093/molbev/msl180"
 kind = "method"
 root = "Qnet"
 status = "todo"
+landmark = true
 
 [[paper]]
 id = "grunewald2009"
@@ -142,6 +145,7 @@ url = "https://doi.org/10.1371/journal.pgen.1005896"
 kind = "method"
 root = "Snaq"
 status = "in-progress"
+landmark = true
 
 [[paper]]
 id = "phylonetworks"
@@ -155,6 +159,7 @@ url = "https://doi.org/10.1093/molbev/msx235"
 kind = "method"
 root = "Phylonetworks"
 status = "todo"
+landmark = true
 
 [[paper]]
 id = "banos2019"
@@ -168,6 +173,7 @@ kind = "theory"
 root = "Banos2019"
 repo = "lean4-banos2019"
 status = "formalized"
+landmark = true
 commit = "40c3d25397b792f1f7c285cbf393e166872e6302"
 builds_on = ["allman2011"]
 covered_by = [
@@ -186,6 +192,7 @@ url = "https://doi.org/10.1186/s13015-019-0159-2"
 kind = "method"
 root = "Nanuq"
 status = "in-progress"
+landmark = true
 commit = "edca11442dc8f45662b35a6a4d03073010bfea10"
 builds_on = ["banos2019", "allman2023", "tinnik"]
 note = "Formalized: Steps 2 and 3, Theorem 36 (corrected) down to the distance of Step 3, Proposition 9; Steps 4 and 5 and the results on split systems remain"
@@ -417,6 +424,7 @@ url = "https://doi.org/10.1089/106652701300099119"
 kind = "method"
 root = "Wang2001"
 status = "todo"
+landmark = true
 
 [[paper]]
 id = "gusfield2003"
@@ -442,6 +450,7 @@ url = "https://doi.org/10.1093/molbev/msh018"
 kind = "theory+algorithm"
 root = "NeighborNet"
 status = "todo"
+landmark = true
 
 [[paper]]
 id = "gusfield2004-optimal"
@@ -478,6 +487,7 @@ url = "https://doi.org/10.1093/molbev/msj030"
 kind = "method"
 root = "Huson2005"
 status = "todo"
+landmark = true
 
 [[paper]]
 id = "huynh2005"
@@ -864,6 +874,7 @@ url = "https://doi.org/10.1007/s00285-013-0683-5"
 kind = "theory"
 root = "VanIersel2014"
 status = "todo"
+landmark = true
 
 [[paper]]
 id = "willems2014"
@@ -1599,6 +1610,7 @@ url = "https://doi.org/10.1109/tcbb.2007.1019"
 kind = "theory+algorithm"
 root = "Bordewich2007Computing"
 status = "todo"
+landmark = true
 
 [[paper]]
 id = "phylonet"
@@ -1612,6 +1624,7 @@ url = "https://doi.org/10.1186/1471-2105-9-322"
 kind = "method"
 root = "Phylonet"
 status = "todo"
+landmark = true
 
 [[paper]]
 id = "libeskindhadas2009"
@@ -2154,6 +2167,7 @@ url = "https://doi.org/10.1371/journal.pgen.1002660"
 kind = "theory+algorithm"
 root = "Yu2012"
 status = "todo"
+landmark = true
 
 [[paper]]
 id = "jones2013"
@@ -2178,6 +2192,7 @@ url = "https://doi.org/10.1073/pnas.1407950111"
 kind = "method"
 root = "Yu2014"
 status = "todo"
+landmark = true
 
 [[paper]]
 id = "phylonet-mpl"
@@ -2228,6 +2243,7 @@ url = "https://doi.org/10.1371/journal.pgen.1006006"
 kind = "method"
 root = "Wen2016"
 status = "todo"
+landmark = true
 
 [[paper]]
 id = "jones2017-bayesian"
@@ -2519,6 +2535,7 @@ url = "https://doi.org/10.1007/s00285-022-01838-9"
 kind = "theory"
 root = "Allman2023"
 status = "formalized"
+landmark = true
 commit = "46efa61d0988df12649089689ae77bc100be034f"
 uses = ["lean4-phylo-tree-of-blobs"]
 
@@ -2534,6 +2551,7 @@ url = "https://doi.org/10.1186/s13015-024-00266-2"
 kind = "method"
 root = "Tinnik"
 status = "formalized"
+landmark = true
 commit = "de514e1f14522531f16dcdfa12244fe72fe05944"
 uses = ["lean4-phylo-tree-of-blobs"]
 builds_on = ["allman2023"]
@@ -2591,6 +2609,7 @@ url = "https://doi.org/10.1101/2025.11.05.686850"
 kind = "method"
 root = "TobQmc"
 status = "formalized"
+landmark = true
 commit = "9af187c56bbf8829a22e94ea90164fba3f74a80b"
 uses = ["lean4-phylo-tree-of-blobs"]
 builds_on = ["allman2023", "tinnik"]
