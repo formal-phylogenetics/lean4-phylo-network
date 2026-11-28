@@ -33,11 +33,11 @@ by the paper's own arguments, and an audit reports its errors and gaps.
 | Family | Papers | Formalized | In progress | Partly covered | To do |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [1. Quartet and quintet inference](#1-quartet-and-quintet-inference) | 26 | 2 | 2 | 1 | 21 |
-| [2. Combinatorial reconstruction](#2-combinatorial-reconstruction) | 95 | 0 | 0 | 1 | 94 |
+| [2. Combinatorial reconstruction](#2-combinatorial-reconstruction) | 94 | 0 | 0 | 1 | 93 |
 | [3. Reconstruction and reconciliation from multiple input trees](#3-reconstruction-and-reconciliation-from-multiple-input-trees) | 42 | 0 | 0 | 0 | 42 |
 | [4. Likelihood and Bayesian inference](#4-likelihood-and-bayesian-inference) | 35 | 0 | 0 | 1 | 34 |
 | [5. Tree of blobs](#5-tree-of-blobs) | 7 | 4 | 0 | 0 | 3 |
-| **All** | **205** | **6** | **2** | **3** | **194** |
+| **All** | **204** | **6** | **2** | **3** | **193** |
 
 <!-- END catalog:summary -->
 
@@ -175,7 +175,6 @@ distances between networks in
 - [ ] Francis, Semple (2026), [Binary normal networks without near reticulations can be reconstructed from their rooted triples](https://doi.org/10.1007/s00285-026-02483-2)
 - [ ] Holtgrefe et al. (2026), [Encoding Level-3 Semi-directed Phylogenetic Networks by Quarnets and Quinnets](https://arxiv.org/abs/2610.07855)
 - [ ] Hellmuth, Lindeberg, Moulton (2026), [Encoding Phylogenetic Networks with Least Common Ancestor Constraints](https://arxiv.org/abs/2606.16963)
-- [ ] random-notes contributors (2026), [How many horizontal transfers can a tree distance hide? Universal realization and reconstruction from multilocus data](https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/hgt-distance-realization/paper.tex)
 - [ ] Ebert, Hellmuth (2026), [Inferring Phylogenetic Networks from Required and Forbidden LCA-Constraints](https://arxiv.org/abs/2605.03827)
 - [ ] Ebert, Lindeberg, Hellmuth (2026), [Novel Triple-Based Problems for the Construction of Phylogenetic Networks via Least Common Ancestors](https://arxiv.org/abs/2606.24415)
 - [ ] Frohn (2026), [The parental parsimony problem on binary, tree-child phylogenetic networks](https://doi.org/10.2139/ssrn.7070483)
