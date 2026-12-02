@@ -13,8 +13,11 @@
 #   family      the [[family]] it belongs to (each paper is in exactly one)
 #   order       its place in the family, by year
 #   short       the method's name, when it has one
-#   kind        "theory" (an identifiability, characterization or reconstruction
-#               theorem), "theory+algorithm", or "method"
+#   kind        "theory" (an identifiability, characterization or reconstruction theorem),
+#               "theory+algorithm", "theory+method", "method", "evaluation" (a study of methods on
+#               data, with definitions or claims worth formalizing), "method+evaluation",
+#               "theory+evaluation", or "survey" (a synthesis of a field or a problem: its results,
+#               methods and open questions)
 #   root        the Lean package, the root of its code and, by default, the paper's name: the
 #               method's name, otherwise first author and year (lean4-phylogenetics'
 #               docs/CONVENTIONS.md, Section 2)
