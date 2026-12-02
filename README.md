@@ -34,10 +34,10 @@ by the paper's own arguments, and an audit reports its errors and gaps.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [1. Quartet and quintet inference](#1-quartet-and-quintet-inference) | 26 | 2 | 2 | 1 | 21 |
 | [2. Combinatorial reconstruction](#2-combinatorial-reconstruction) | 94 | 0 | 0 | 1 | 93 |
-| [3. Reconstruction and reconciliation from multiple input trees](#3-reconstruction-and-reconciliation-from-multiple-input-trees) | 42 | 0 | 0 | 0 | 42 |
+| [3. Reconstruction and reconciliation from multiple input trees](#3-reconstruction-and-reconciliation-from-multiple-input-trees) | 43 | 0 | 0 | 0 | 43 |
 | [4. Likelihood and Bayesian inference](#4-likelihood-and-bayesian-inference) | 35 | 0 | 0 | 1 | 34 |
 | [5. Tree of blobs](#5-tree-of-blobs) | 7 | 4 | 0 | 0 | 3 |
-| **All** | **204** | **6** | **2** | **3** | **193** |
+| **All** | **205** | **6** | **2** | **3** | **194** |
 
 <!-- END catalog:summary -->
 
@@ -185,6 +185,7 @@ The starred papers (★) are a shorter route through the field.
 ### 3. Reconstruction and reconciliation from multiple input trees
 
 - [ ] Bereg, Bean (2005), [Constructing phylogenetic networks from trees](https://doi.org/10.1109/bibe.2005.19)
+- [ ] Nakhleh et al. (2005), [Reconstructing Reticulate Evolution in Species—Theory and Practice](https://doi.org/10.1089/cmb.2005.12.796)
 - [ ] Huber, Moulton (2006), [Phylogenetic networks from multi-labelled trees](https://doi.org/10.1007/s00285-005-0365-z)
 - [ ] Bordewich et al. (2007), [A Reduction Algorithm for Computing The Hybridization Number of Two Trees](https://doi.org/10.1177/117693430700300017)
 - [ ] ★ Bordewich, Semple (2007), [Computing the Hybridization Number of Two Phylogenetic Trees Is Fixed-Parameter Tractable](https://doi.org/10.1109/tcbb.2007.1019)

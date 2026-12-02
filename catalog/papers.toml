@@ -1579,9 +1579,21 @@ root = "Bereg2005"
 status = "todo"
 
 [[paper]]
-id = "huber2006"
+id = "nakhleh2005-reticulate"
 family = 3
 order = 2
+authors = "Nakhleh et al."
+year = "2005"
+title = "Reconstructing Reticulate Evolution in Species—Theory and Practice"
+url = "https://doi.org/10.1089/cmb.2005.12.796"
+kind = "theory+algorithm"
+root = "Nakhleh2005Reticulate"
+status = "todo"
+
+[[paper]]
+id = "huber2006"
+family = 3
+order = 3
 authors = "Huber, Moulton"
 year = "2006"
 title = "Phylogenetic networks from multi-labelled trees"
@@ -1593,7 +1605,7 @@ status = "todo"
 [[paper]]
 id = "bordewich2007-reduction"
 family = 3
-order = 3
+order = 4
 authors = "Bordewich et al."
 year = "2007"
 title = "A Reduction Algorithm for Computing The Hybridization Number of Two Trees"
@@ -1605,7 +1617,7 @@ status = "todo"
 [[paper]]
 id = "bordewich2007-computing"
 family = 3
-order = 4
+order = 5
 authors = "Bordewich, Semple"
 year = "2007"
 title = "Computing the Hybridization Number of Two Phylogenetic Trees Is Fixed-Parameter Tractable"
@@ -1618,7 +1630,7 @@ starred = true
 [[paper]]
 id = "phylonet"
 family = 3
-order = 5
+order = 6
 short = "PhyloNet"
 authors = "Than, Ruths, Nakhleh"
 year = "2008"
@@ -1632,7 +1644,7 @@ starred = true
 [[paper]]
 id = "libeskindhadas2009"
 family = 3
-order = 6
+order = 7
 authors = "Libeskind-Hadas, Charleston"
 year = "2009"
 title = "On the Computational Complexity of the Reticulate Cophylogeny Reconstruction Problem"
@@ -1644,7 +1656,7 @@ status = "todo"
 [[paper]]
 id = "ovadia2011"
 family = 3
-order = 7
+order = 8
 authors = "Ovadia et al."
 year = "2011"
 title = "The Cophylogeny Reconstruction Problem Is NP-Complete"
@@ -1656,7 +1668,7 @@ status = "todo"
 [[paper]]
 id = "murpar"
 family = 3
-order = 8
+order = 9
 short = "MURPAR"
 authors = "Park, Nakhleh"
 year = "2012"
@@ -1669,7 +1681,7 @@ status = "todo"
 [[paper]]
 id = "kelk2012-fixed"
 family = 3
-order = 9
+order = 10
 authors = "Kelk, Scornavacca"
 year = "2012"
 title = "Towards the fixed parameter tractability of constructing minimal phylogenetic networks from arbitrary sets of nonbinary trees"
@@ -1681,7 +1693,7 @@ status = "todo"
 [[paper]]
 id = "piovesan2013"
 family = 3
-order = 10
+order = 11
 authors = "Piovesan, Kelk"
 year = "2013"
 title = "A Simple Fixed Parameter Tractable Algorithm for Computing the Hybridization Number of Two (Not Necessarily Binary) Trees"
@@ -1693,7 +1705,7 @@ status = "todo"
 [[paper]]
 id = "wu2013"
 family = 3
-order = 11
+order = 12
 authors = "Wu"
 year = "2013"
 title = "An Algorithm for Constructing Parsimonious Hybridization Networks with Multiple Phylogenetic Trees"
@@ -1705,7 +1717,7 @@ status = "todo"
 [[paper]]
 id = "bimlr"
 family = 3
-order = 12
+order = 13
 short = "BIMLR"
 authors = "Wang et al."
 year = "2013"
@@ -1718,7 +1730,7 @@ status = "todo"
 [[paper]]
 id = "humphries2013-cherry"
 family = 3
-order = 13
+order = 14
 authors = "Humphries, Linz, Semple"
 year = "2013"
 title = "Cherry Picking: A Characterization of the Temporal Hybridization Number for a Set of Phylogenies"
@@ -1730,7 +1742,7 @@ status = "todo"
 [[paper]]
 id = "humphries2013-complexity"
 family = 3
-order = 14
+order = 15
 authors = "Humphries, Linz, Semple"
 year = "2013"
 title = "On the complexity of computing the temporal hybridization number for two phylogenies"
@@ -1742,7 +1754,7 @@ status = "todo"
 [[paper]]
 id = "yu2013"
 family = 3
-order = 15
+order = 16
 authors = "Yu, Barnett, Nakhleh"
 year = "2013"
 title = "Parsimonious Inference of Hybridization in the Presence of Incomplete Lineage Sorting"
@@ -1754,7 +1766,7 @@ status = "todo"
 [[paper]]
 id = "wang2014"
 family = 3
-order = 16
+order = 17
 authors = "Wang"
 year = "2014"
 title = "A new algorithm to construct phylogenetic networks from trees"
@@ -1766,7 +1778,7 @@ status = "todo"
 [[paper]]
 id = "vaniersel2014-practical"
 family = 3
-order = 17
+order = 18
 authors = "van Iersel et al."
 year = "2014"
 title = "A practical approximation algorithm for solving massive instances of hybridization number for binary and nonbinary trees"
@@ -1778,7 +1790,7 @@ status = "todo"
 [[paper]]
 id = "li2014"
 family = 3
-order = 18
+order = 19
 authors = "Li"
 year = "2014"
 title = "Fixed-Parameter Algorithm for Hybridization Number of Two Multifurcating Trees"
@@ -1790,7 +1802,7 @@ status = "todo"
 [[paper]]
 id = "albrecht2015"
 family = 3
-order = 19
+order = 20
 authors = "Albrecht"
 year = "2015"
 title = "Computing All Hybridization Networks for Multiple Binary Phylogenetic Input Trees"
@@ -1802,7 +1814,7 @@ status = "todo"
 [[paper]]
 id = "to2015"
 family = 3
-order = 20
+order = 21
 authors = "To, Scornavacca"
 year = "2015"
 title = "Efficient algorithms for reconciling gene trees and species networks via duplication and loss events"
@@ -1814,7 +1826,7 @@ status = "todo"
 [[paper]]
 id = "mirzaei2016"
 family = 3
-order = 21
+order = 22
 authors = "Mirzaei, Wu"
 year = "2016"
 title = "Fast Construction of Near Parsimonious Hybridization Networks for Multiple Phylogenetic Trees"
@@ -1827,7 +1839,7 @@ builds_on = ["wu2013"]
 [[paper]]
 id = "oberprieler2017"
 family = 3
-order = 22
+order = 23
 authors = "Oberprieler et al."
 year = "2017"
 title = "A permutation approach for inferring species networks from gene trees in polyploid complexes by minimising deep coalescences"
@@ -1839,7 +1851,7 @@ status = "todo"
 [[paper]]
 id = "huson2018"
 family = 3
-order = 23
+order = 24
 authors = "Huson, Linz"
 year = "2018"
 title = "Autumn Algorithm—Computation of Hybridization Networks for Realistic Phylogenetic Trees"
@@ -1851,7 +1863,7 @@ status = "todo"
 [[paper]]
 id = "markin2019"
 family = 3
-order = 24
+order = 25
 authors = "Markin, Eulenstein"
 year = "2019"
 title = "Consensus Clusters in Robinson–Foulds Reticulation Networks"
@@ -1863,7 +1875,7 @@ status = "todo"
 [[paper]]
 id = "hellmuth2019"
 family = 3
-order = 25
+order = 26
 authors = "Hellmuth, Huber, Moulton"
 year = "2019"
 title = "Reconciling event-labeled gene trees with MUL-trees and species networks"
@@ -1875,7 +1887,7 @@ status = "todo"
 [[paper]]
 id = "du2019"
 family = 3
-order = 26
+order = 27
 authors = "Du, Ogilvie, Nakhleh"
 year = "2019"
 title = "Unifying Gene Duplication, Loss, and Coalescence on Phylogenetic Networks"
@@ -1887,7 +1899,7 @@ status = "todo"
 [[paper]]
 id = "wawerka2021"
 family = 3
-order = 27
+order = 28
 authors = "Wawerka et al."
 year = "2021"
 title = "Conflict Resolution Algorithms for Deep Coalescence Phylogenetic Networks"
@@ -1899,7 +1911,7 @@ status = "todo"
 [[paper]]
 id = "lemay2022"
 family = 3
-order = 28
+order = 29
 authors = "LeMay, Libeskind-Hadas, Wu"
 year = "2022"
 title = "A Polynomial-Time Algorithm for Minimizing the Deep Coalescence Cost for Level-1 Species Networks"
@@ -1911,7 +1923,7 @@ status = "todo"
 [[paper]]
 id = "vaniersel2022-fpt"
 family = 3
-order = 29
+order = 30
 authors = "van Iersel et al."
 year = "2022"
 title = "A Practical Fixed-Parameter Algorithm for Constructing Tree-Child Networks from Multiple Binary Trees"
@@ -1923,7 +1935,7 @@ status = "todo"
 [[paper]]
 id = "wawerka2022"
 family = 3
-order = 30
+order = 31
 authors = "Wawerka et al."
 year = "2022"
 title = "Embedding gene trees into phylogenetic networks by conflict resolution algorithms"
@@ -1935,7 +1947,7 @@ status = "todo"
 [[paper]]
 id = "borst2022"
 family = 3
-order = 31
+order = 32
 authors = "Borst et al."
 year = "2022"
 title = "New FPT Algorithms for Finding the Temporal Hybridization Number for Sets of Phylogenetic Trees"
@@ -1947,7 +1959,7 @@ status = "todo"
 [[paper]]
 id = "rfnet2"
 family = 3
-order = 32
+order = 33
 short = "RF-Net 2"
 authors = "Markin et al."
 year = "2022"
@@ -1960,7 +1972,7 @@ status = "todo"
 [[paper]]
 id = "treeknit"
 family = 3
-order = 33
+order = 34
 short = "TreeKnit"
 authors = "Barrat-Charlaix, Vaughan, Neher"
 year = "2022"
@@ -1973,7 +1985,7 @@ status = "todo"
 [[paper]]
 id = "alts"
 family = 3
-order = 34
+order = 35
 short = "ALTS"
 authors = "Zhang et al."
 year = "2023"
@@ -1986,7 +1998,7 @@ status = "todo"
 [[paper]]
 id = "huber2023-computing"
 family = 3
-order = 35
+order = 36
 authors = "Huber, Moulton, Spillner"
 year = "2023"
 title = "Computing consensus networks for collections of 1-nested phylogenetic networks"
@@ -1998,7 +2010,7 @@ status = "todo"
 [[paper]]
 id = "bernardini2023"
 family = 3
-order = 36
+order = 37
 authors = "Bernardini et al."
 year = "2023"
 title = "Constructing Phylogenetic Networks via Cherry Picking and Machine Learning"
@@ -2010,7 +2022,7 @@ status = "todo"
 [[paper]]
 id = "fhynch"
 family = 3
-order = 37
+order = 38
 short = "FHyNCH"
 authors = "Bernardini et al."
 year = "2024"
@@ -2024,7 +2036,7 @@ builds_on = ["bernardini2023"]
 [[paper]]
 id = "lin2024"
 family = 3
-order = 38
+order = 39
 authors = "Lin et al."
 year = "2024"
 title = "The Number and Pattern of Viral Genomic Reassortments are not Necessarily Identifiable from Segment Trees"
@@ -2036,7 +2048,7 @@ status = "todo"
 [[paper]]
 id = "bulteau2024"
 family = 3
-order = 39
+order = 40
 authors = "Bulteau, Zhang"
 year = "2024"
 title = "The Tree-Child Network Inference Problem for Line Trees and the Shortest Common Supersequence Problem for Permutation Strings"
@@ -2048,7 +2060,7 @@ status = "todo"
 [[paper]]
 id = "huber2025-cherry"
 family = 3
-order = 40
+order = 41
 authors = "Huber, Linz, Moulton"
 year = "2025"
 title = "Cherry picking in forests: A new characterization for the unrooted hybrid number of two phylogenetic trees"
@@ -2060,7 +2072,7 @@ status = "todo"
 [[paper]]
 id = "hao2025"
 family = 3
-order = 41
+order = 42
 authors = "Hao, Zhang, Wang"
 year = "2025"
 title = "Stnet: an Efficient Framework for Phylogenetic Network Construction Via Supertree-Based Clustering"
@@ -2072,7 +2084,7 @@ status = "todo"
 [[paper]]
 id = "phylofusion"
 family = 3
-order = 42
+order = 43
 short = "PhyloFusion"
 authors = "Zhang, Cetinkaya, Huson"
 year = "2026"
