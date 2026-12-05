@@ -14,10 +14,11 @@
 #   order       its place in the family, by year
 #   short       the method's name, when it has one
 #   kind        "theory" (an identifiability, characterization or reconstruction theorem),
-#               "theory+algorithm", "theory+method", "method", "evaluation" (a study of methods on
-#               data, with definitions or claims worth formalizing), "method+evaluation",
-#               "theory+evaluation", or "survey" (a synthesis of a field or a problem: its results,
-#               methods and open questions)
+#               "theory+algorithm", "theory+method", "method", "empirical" (a study of methods on
+#               data, with definitions or claims worth formalizing), "method+empirical",
+#               "theory+empirical", "survey" (a synthesis of a field or a problem: its results,
+#               methods and open questions), or "thesis" (a doctoral or master's thesis whose
+#               results are in no paper of the catalogs)
 #   root        the Lean package, the root of its code and, by default, the paper's name: the
 #               method's name, otherwise first author and year (lean4-phylogenetics'
 #               docs/CONVENTIONS.md, Section 2)
