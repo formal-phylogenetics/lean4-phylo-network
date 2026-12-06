@@ -2627,7 +2627,7 @@ status = "formalized"
 starred = true
 commit = "9af187c56bbf8829a22e94ea90164fba3f74a80b"
 uses = ["lean4-phylo-tree-of-blobs"]
-builds_on = ["allman2023", "tinnik"]
+builds_on = ["allman2023", "tinnik", "kane2017"]
 
 [[paper]]
 id = "ectoblob"
