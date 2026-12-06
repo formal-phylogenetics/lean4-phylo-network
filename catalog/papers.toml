@@ -2625,9 +2625,9 @@ kind = "method"
 root = "TobQmc"
 status = "formalized"
 starred = true
-commit = "9af187c56bbf8829a22e94ea90164fba3f74a80b"
+commit = "87df2350a8f494ff1d32bbf82bf07c49b8442028"
 uses = ["lean4-phylo-tree-of-blobs"]
-builds_on = ["allman2023", "tinnik", "astral-iii"]
+builds_on = ["allman2023", "tinnik", "astral-iii", "kane2017"]
 
 [[paper]]
 id = "ectoblob"
