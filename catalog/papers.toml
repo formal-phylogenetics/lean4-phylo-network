@@ -345,7 +345,7 @@ kind = "method"
 root = "Camus"
 repo = "lean4-camus"
 status = "formalized"
-commit = "26c2441c7ae42abe5e9240cc22633b281c463c7d"
+commit = "343e4799392e75bf2b54cf2c6b1cb6944ca06b1e"
 builds_on = ["allman2011", "warnow2025"]
 
 [[paper]]
