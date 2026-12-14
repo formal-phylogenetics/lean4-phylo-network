@@ -33,11 +33,11 @@ by the paper's own arguments, and an audit reports its errors and gaps.
 | Family | Papers | Formalized | In progress | Partly covered | To do |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [1. Quartet and quintet inference](#1-quartet-and-quintet-inference) | 26 | 4 | 0 | 1 | 21 |
-| [2. Combinatorial reconstruction](#2-combinatorial-reconstruction) | 94 | 0 | 0 | 3 | 91 |
+| [2. Combinatorial reconstruction](#2-combinatorial-reconstruction) | 94 | 0 | 0 | 4 | 90 |
 | [3. Reconstruction and reconciliation from multiple input trees](#3-reconstruction-and-reconciliation-from-multiple-input-trees) | 43 | 0 | 0 | 0 | 43 |
 | [4. Likelihood and Bayesian inference](#4-likelihood-and-bayesian-inference) | 35 | 0 | 0 | 1 | 34 |
 | [5. Tree of blobs](#5-tree-of-blobs) | 7 | 4 | 0 | 0 | 3 |
-| **All** | **205** | **8** | **0** | **5** | **192** |
+| **All** | **205** | **8** | **0** | **6** | **191** |
 
 <!-- END catalog:summary -->
 
@@ -110,7 +110,7 @@ The starred papers (★) are a shorter route through the field.
 - [ ] Jin et al. (2009), [Parsimony score of phylogenetic networks: hardness results and a linear-time heuristic](https://doi.org/10.1109/tcbb.2008.119)
 - [ ] van Iersel, Kelk, Mnich (2009), [UNIQUENESS, INTRACTABILITY AND EXACT ALGORITHMS: REFLECTIONS ON LEVEL-K PHYLOGENETIC NETWORKS](https://doi.org/10.1142/s0219720009004308)
 - [ ] van Iersel et al. (2010), [Phylogenetic Networks Do Not Need to Be Complex: Using Fewer Reticulations to Represent Conflicting Clusters](https://doi.org/10.1093/bioinformatics/btq202)
-- [ ] Huson, Rupp, Scornavacca (2010), [Phylogenetic Networks: Concepts, Algorithms and Applications](https://doi.org/10.1017/CBO9780511974076)
+- [ ] Huson, Rupp, Scornavacca (2010), [Phylogenetic Networks: Concepts, Algorithms and Applications](https://doi.org/10.1017/CBO9780511974076), partly covered by lean4-nanuq
 - [ ] Byrka et al. (2010), [Worst-case optimal approximation algorithms for maximizing triplet consistency within phylogenetic networks](https://doi.org/10.1016/j.jda.2009.01.004)
 - [ ] Huber et al. (2011), [A Practical Algorithm for Reconstructing Level-1 Phylogenetic Networks](https://doi.org/10.1109/TCBB.2010.17)
 - [ ] Yu et al. (2011), [Coalescent Histories on Phylogenetic Networks and Detection of Hybridization Despite Incomplete Lineage Sorting](https://doi.org/10.1093/sysbio/syq084)

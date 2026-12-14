@@ -712,7 +712,10 @@ title = "Phylogenetic Networks: Concepts, Algorithms and Applications"
 url = "https://doi.org/10.1017/CBO9780511974076"
 kind = "survey"
 root = "Huson2010"
-status = "todo"
+status = "partial"
+covered_by = [
+  { repo = "lean4-nanuq", what = "split networks (Definitions 5.2.1, 5.3.1, 5.5.1 and 5.5.3) and Theorem 5.5.2, that deleting the edges of one split leaves two components, with the colour classes matchings (Nanuq/External/HusonRuppScornavacca2010)" },
+]
 
 [[paper]]
 id = "byrka2010"
