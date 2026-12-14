@@ -196,11 +196,11 @@ title = "NANUQ: A Method for Inferring Species Networks from Gene Trees Under th
 url = "https://doi.org/10.1186/s13015-019-0159-2"
 kind = "method"
 root = "Nanuq"
-status = "in-progress"
+status = "formalized"
 starred = true
-commit = "edca11442dc8f45662b35a6a4d03073010bfea10"
-builds_on = ["banos2019", "allman2023", "tinnik"]
-note = "Formalized: Steps 2 and 3, Theorem 36 (corrected) down to the distance of Step 3, Proposition 9; Steps 4 and 5 and the results on split systems remain"
+commit = "1d7d87e7f744838a2fbe748a57df418b7ab88090"
+builds_on = ["banos2019", "allman2023", "tinnik", "gambette2012-quartets", "neighbor-net"]
+note = "The running time is conditional on the time of the least squares fit of the split weights in Step 4, which no cited source bounds"
 
 [[paper]]
 id = "qs-net"
@@ -454,8 +454,11 @@ title = "Neighbor-Net: An Agglomerative Method for the Construction of Phylogene
 url = "https://doi.org/10.1093/molbev/msh018"
 kind = "theory+algorithm"
 root = "NeighborNet"
-status = "todo"
+status = "partial"
 starred = true
+covered_by = [
+  { repo = "lean4-nanuq", what = "Neighbor-Net, after the pseudo-code of Bryant, Moulton, Spillner 2007, its circular output, its consistency on circular distances, and the O(n^3) of its ordering in a cost model (Nanuq/External/BryantMoulton2004, Nanuq/External/BryantMoultonSpillner2007)" },
+]
 
 [[paper]]
 id = "gusfield2004-optimal"
@@ -830,7 +833,10 @@ title = "Quartets and Unrooted Phylogenetic Networks"
 url = "https://doi.org/10.1142/s0219720012500047"
 kind = "theory"
 root = "Gambette2012Quartets"
-status = "todo"
+status = "partial"
+covered_by = [
+  { repo = "lean4-nanuq", what = "Theorem 2: a split system is circular iff it is the split system of an unrooted level-1 network (`External.Gambette2012.theorem2`, Nanuq/External/Gambette2012)" },
+]
 
 [[paper]]
 id = "willson2012"
