@@ -199,7 +199,7 @@ root = "Nanuq"
 status = "formalized"
 starred = true
 commit = "3b4ff54cc93d013e9e2e1ceeb16f1c374f7a42d7"
-builds_on = ["banos2019", "allman2023", "tinnik", "gambette2012-quartets", "neighbor-net"]
+builds_on = ["banos2019", "allman2023", "tinnik", "gambette2012-quartets", "neighbor-net", "bandelt1992", "huson2010"]
 note = "The running time is conditional on the time of the least squares fit of the split weights in Step 4, which no cited source bounds"
 
 [[paper]]
@@ -346,7 +346,7 @@ root = "Camus"
 repo = "lean4-camus"
 status = "formalized"
 commit = "26c2441c7ae42abe5e9240cc22633b281c463c7d"
-builds_on = ["allman2011"]
+builds_on = ["allman2011", "warnow2025"]
 
 [[paper]]
 id = "dimple"
@@ -2580,7 +2580,7 @@ status = "formalized"
 starred = true
 commit = "a50dc271f9e9e9bcee550c36335b5a95a43df7f7"
 uses = ["lean4-phylo-tree-of-blobs"]
-builds_on = ["allman2023"]
+builds_on = ["allman2023", "studier1988"]
 
 [[paper]]
 id = "rhodes2025"
@@ -2638,7 +2638,7 @@ status = "formalized"
 starred = true
 commit = "2c0ed883e6df80d852000fd7b8f5f20d5ba2d889"
 uses = ["lean4-phylo-tree-of-blobs"]
-builds_on = ["allman2023", "tinnik", "astral-iii", "kane2017"]
+builds_on = ["allman2023", "tinnik", "astral-iii", "kane2017", "ane2024", "dinh2025"]
 
 [[paper]]
 id = "ectoblob"
@@ -2654,4 +2654,4 @@ root = "Ectoblob"
 status = "formalized"
 commit = "e95f55a0833874774543c6d678d498773d7f6015"
 uses = ["lean4-phylo-tree-of-blobs"]
-builds_on = ["allman2023", "tinnik", "nanuq"]
+builds_on = ["allman2023", "tinnik", "nanuq", "legried2021"]
