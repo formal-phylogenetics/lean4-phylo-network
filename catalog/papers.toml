@@ -149,7 +149,7 @@ kind = "method"
 root = "Snaq"
 status = "formalized"
 starred = true
-commit = "b16765c29fdbfb063dc89debbd38824315a7e787"
+commit = "652f379d3ccf30517fe7e2caa2da6e83962acec2"
 builds_on = ["allman2011", "banos2019"]
 
 [[paper]]
@@ -179,7 +179,7 @@ root = "Banos2019"
 repo = "lean4-banos2019"
 status = "formalized"
 starred = true
-commit = "d447715a679b394d66e9fb640d6e6db00486ef3a"
+commit = "44b0d0705c968c9c61139e049ce0f44735c94b86"
 builds_on = ["allman2011"]
 covered_by = [
   { repo = "lean4-phylogenetics", what = "the quartet concordance factors of the components of a level-1 cycle are those of the induced metric quarnets (`nmsc_quartetCF`, Phylogenetics/NMSC/Level1/Cycle.lean)" },
@@ -198,7 +198,7 @@ kind = "method"
 root = "Nanuq"
 status = "formalized"
 starred = true
-commit = "1d7d87e7f744838a2fbe748a57df418b7ab88090"
+commit = "3b4ff54cc93d013e9e2e1ceeb16f1c374f7a42d7"
 builds_on = ["banos2019", "allman2023", "tinnik", "gambette2012-quartets", "neighbor-net"]
 note = "The running time is conditional on the time of the least squares fit of the split weights in Step 4, which no cited source bounds"
 
@@ -345,7 +345,7 @@ kind = "method"
 root = "Camus"
 repo = "lean4-camus"
 status = "formalized"
-commit = "2cc92c267854263ffa3a071dbc91a109ed0d40b3"
+commit = "26c2441c7ae42abe5e9240cc22633b281c463c7d"
 builds_on = ["allman2011"]
 
 [[paper]]
@@ -2562,7 +2562,7 @@ kind = "theory"
 root = "Allman2023"
 status = "formalized"
 starred = true
-commit = "46efa61d0988df12649089689ae77bc100be034f"
+commit = "34caa200805cb42660d54074b653ec47b336d1f6"
 uses = ["lean4-phylo-tree-of-blobs"]
 
 [[paper]]
@@ -2578,7 +2578,7 @@ kind = "method"
 root = "Tinnik"
 status = "formalized"
 starred = true
-commit = "de514e1f14522531f16dcdfa12244fe72fe05944"
+commit = "a50dc271f9e9e9bcee550c36335b5a95a43df7f7"
 uses = ["lean4-phylo-tree-of-blobs"]
 builds_on = ["allman2023"]
 
@@ -2636,7 +2636,7 @@ kind = "method"
 root = "TobQmc"
 status = "formalized"
 starred = true
-commit = "87df2350a8f494ff1d32bbf82bf07c49b8442028"
+commit = "2c0ed883e6df80d852000fd7b8f5f20d5ba2d889"
 uses = ["lean4-phylo-tree-of-blobs"]
 builds_on = ["allman2023", "tinnik", "astral-iii", "kane2017"]
 
@@ -2652,6 +2652,6 @@ url = "https://doi.org/10.64898/2026.05.28.728501"
 kind = "method"
 root = "Ectoblob"
 status = "formalized"
-commit = "98367a36cdd90f34b6ca3447824c1584d64d8aee"
+commit = "e95f55a0833874774543c6d678d498773d7f6015"
 uses = ["lean4-phylo-tree-of-blobs"]
 builds_on = ["allman2023", "tinnik", "nanuq"]
