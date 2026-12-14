@@ -32,12 +32,12 @@ by the paper's own arguments, and an audit reports its errors and gaps.
 
 | Family | Papers | Formalized | In progress | Partly covered | To do |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [1. Quartet and quintet inference](#1-quartet-and-quintet-inference) | 26 | 2 | 2 | 1 | 21 |
+| [1. Quartet and quintet inference](#1-quartet-and-quintet-inference) | 26 | 3 | 1 | 1 | 21 |
 | [2. Combinatorial reconstruction](#2-combinatorial-reconstruction) | 94 | 0 | 0 | 1 | 93 |
 | [3. Reconstruction and reconciliation from multiple input trees](#3-reconstruction-and-reconciliation-from-multiple-input-trees) | 43 | 0 | 0 | 0 | 43 |
 | [4. Likelihood and Bayesian inference](#4-likelihood-and-bayesian-inference) | 35 | 0 | 0 | 1 | 34 |
 | [5. Tree of blobs](#5-tree-of-blobs) | 7 | 4 | 0 | 0 | 3 |
-| **All** | **205** | **6** | **2** | **3** | **194** |
+| **All** | **205** | **7** | **1** | **3** | **194** |
 
 <!-- END catalog:summary -->
 
@@ -64,7 +64,7 @@ The starred papers (★) are a shorter route through the field.
 - [ ] Eslahchi et al. (2012), [Constructing circular phylogenetic networks from weighted quartets using simulated annealing](https://doi.org/10.1016/j.mbs.2011.11.003)
 - [ ] Yang, Grünewald, Wan (2013), [Quartet-Net: A Quartet-Based Method to Reconstruct Phylogenetic Networks](https://doi.org/10.1093/molbev/mst040)
 - [ ] Yang et al. (2014), [Quartet-based methods to reconstruct phylogenetic networks](https://doi.org/10.1186/1752-0509-8-21)
-- [ ] ★ Solís-Lemus, Ané (2016), [Inferring Phylogenetic Networks with Maximum Pseudolikelihood Under Incomplete Lineage Sorting](https://doi.org/10.1371/journal.pgen.1005896), in progress
+- [x] ★ Solís-Lemus, Ané (2016), [Inferring Phylogenetic Networks with Maximum Pseudolikelihood under Incomplete Lineage Sorting](https://doi.org/10.1371/journal.pgen.1005896): [lean4-snaq](https://github.com/formal-phylogenetics/lean4-snaq)
 - [ ] ★ Solís-Lemus, Bastide, Ané (2017), [PhyloNetworks: A Package for Phylogenetic Networks](https://doi.org/10.1093/molbev/msx235)
 - [x] ★ Baños (2019), [Identifying Species Network Features from Gene Tree Quartets Under the Coalescent Model](https://doi.org/10.1007/s11538-018-0485-4): [lean4-banos2019](https://github.com/formal-phylogenetics/lean4-banos2019)
 - [ ] ★ Allman, Baños, Rhodes (2019), [NANUQ: A Method for Inferring Species Networks from Gene Trees Under the Coalescent Model](https://doi.org/10.1186/s13015-019-0159-2), in progress: [lean4-nanuq](https://github.com/formal-phylogenetics/lean4-nanuq)

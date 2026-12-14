@@ -143,12 +143,14 @@ order = 7
 short = "SNaQ"
 authors = "Solís-Lemus, Ané"
 year = "2016"
-title = "Inferring Phylogenetic Networks with Maximum Pseudolikelihood Under Incomplete Lineage Sorting"
+title = "Inferring Phylogenetic Networks with Maximum Pseudolikelihood under Incomplete Lineage Sorting"
 url = "https://doi.org/10.1371/journal.pgen.1005896"
 kind = "method"
 root = "Snaq"
-status = "in-progress"
+status = "formalized"
 starred = true
+commit = "b16765c29fdbfb063dc89debbd38824315a7e787"
+builds_on = ["allman2011", "banos2019"]
 
 [[paper]]
 id = "phylonetworks"
@@ -177,7 +179,7 @@ root = "Banos2019"
 repo = "lean4-banos2019"
 status = "formalized"
 starred = true
-commit = "40c3d25397b792f1f7c285cbf393e166872e6302"
+commit = "d447715a679b394d66e9fb640d6e6db00486ef3a"
 builds_on = ["allman2011"]
 covered_by = [
   { repo = "lean4-phylogenetics", what = "the quartet concordance factors of the components of a level-1 cycle are those of the induced metric quarnets (`nmsc_quartetCF`, Phylogenetics/NMSC/Level1/Cycle.lean)" },
