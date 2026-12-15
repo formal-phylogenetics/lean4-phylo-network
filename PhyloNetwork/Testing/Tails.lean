@@ -3,6 +3,7 @@ module
 public import PhyloNetwork.Testing.Defs
 public import PhyloNetwork.Testing.IID
 public import PhyloNetwork.ForMathlib.Probability.GaussianTail
+public import Phylogenetics.ForMathlib.Analysis.SpecialFunctions.GibbsInequality
 public import Phylogenetics.Tree.Splits
 public import Phylogenetics.Network.CutHierarchy
 public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
@@ -156,16 +157,6 @@ theorem cutTail_le_chiSqOneTail (φ n t : ℝ) : cutTail φ n t ≤ chiSqOneTail
 
 /-! ### The statistics: nonnegativity -/
 
-private lemma sub_le_mul_log_sub {c m : ℝ} (hc : 0 ≤ c) (hm : 0 < m) :
-    c - m ≤ c * Real.log c - c * Real.log m := by
-  rcases hc.eq_or_lt with rfl | hc
-  · simpa using hm.le
-  · have h1 := Real.log_le_sub_one_of_pos (div_pos hm hc)
-    rw [Real.log_div hm.ne' hc.ne'] at h1
-    have h2 : c * (Real.log m - Real.log c) ≤ c * (m / c - 1) := mul_le_mul_of_nonneg_left h1 hc.le
-    have h3 : c * (m / c - 1) = m - c := by field_simp
-    linarith
-
 private lemma sub_lt_mul_log_sub {c m : ℝ} (hc : 0 ≤ c) (hm : 0 < m) (hne : c ≠ m) :
     c - m < c * Real.log c - c * Real.log m := by
   rcases hc.eq_or_lt with rfl | hc
@@ -190,8 +181,8 @@ private lemma pair_nonneg {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     have hb0 : b = 0 := by linarith
     simp [ha0, hb0]
   · have hm : 0 < (a + b) / 2 := by positivity
-    have h1 := sub_le_mul_log_sub ha hm
-    have h2 := sub_le_mul_log_sub hb hm
+    have h1 := Real.sub_le_mul_log_sub ha hm
+    have h2 := Real.sub_le_mul_log_sub hb hm
     rw [log_add_eq h]
     nlinarith
 
@@ -203,7 +194,7 @@ private lemma pair_pos {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hne : a ≠ b)
     exact absurd (ha0.trans hb0.symm) hne
   · have hm : 0 < (a + b) / 2 := by positivity
     have h1 := sub_lt_mul_log_sub ha hm (fun h' => hne (by linarith))
-    have h2 := sub_le_mul_log_sub hb hm
+    have h2 := Real.sub_le_mul_log_sub hb hm
     rw [log_add_eq h]
     nlinarith
 
@@ -271,7 +262,7 @@ theorem starStat_nonneg (c : QuartetTree X → ℝ) (hc : ∀ r, 0 ≤ c r) {q :
     rw [starStat_eq_sum]
     have h1 : (∑ r ∈ treesOn q, (c r - (∑ t ∈ treesOn q, c t) / 3)) ≤ ∑ r ∈ treesOn q,
         (c r * Real.log (c r) - c r * Real.log ((∑ t ∈ treesOn q, c t) / 3)) :=
-      Finset.sum_le_sum fun r _ => sub_le_mul_log_sub (hc r) hm
+      Finset.sum_le_sum fun r _ => Real.sub_le_mul_log_sub (hc r) hm
     rw [starStat_sum hq c rfl] at h1
     linarith
 
@@ -282,7 +273,7 @@ theorem starStat_pos (c : QuartetTree X → ℝ) (hc : ∀ r, 0 ≤ c r) {q : Fi
   obtain ⟨r₀, hr₀, hr₀'⟩ := hne
   have h1 : (∑ r ∈ treesOn q, (c r - (∑ t ∈ treesOn q, c t) / 3)) < ∑ r ∈ treesOn q,
       (c r * Real.log (c r) - c r * Real.log ((∑ t ∈ treesOn q, c t) / 3)) := by
-    refine Finset.sum_lt_sum (fun r _ => sub_le_mul_log_sub (hc r) hm) ⟨r₀, hr₀, ?_⟩
+    refine Finset.sum_lt_sum (fun r _ => Real.sub_le_mul_log_sub (hc r) hm) ⟨r₀, hr₀, ?_⟩
     exact sub_lt_mul_log_sub (hc r₀) hm (by rw [hS]; simpa using hr₀')
   rw [starStat_sum hq c rfl] at h1
   linarith
@@ -680,7 +671,8 @@ theorem chiSqTwoTail_log (n : ℕ) (hn : 0 < n) :
 /-- The cut test on a non-cut concordance factor: there is `d > 0` such that, with probability tending to
 one, the p-value at every fitted line is below the `χ²₁` tail at `n d`. Here `2 d` is the least limit of the
 statistics of the three lines divided by `n`, so the bound holds whatever the fitted line, and the test
-distribution is dominated by `Z²`. (TINNiK's proof of Theorem 4, repaired: E33 of the report.) -/
+distribution is dominated by `Z²`. (TINNiK's proof of Theorem 4, repaired: E33 of the report.) The
+hypothesis `hnc` is `RootedNetwork.IsNonCut (displayCF dist sides) q`. -/
 theorem cutTest_alternative (hd : IsDist dist) {q : Finset X}
     (hq : q.card = 4) (hnc : ∀ r ∈ treesOn q, ∀ r' ∈ treesOn q, r ≠ r' →
       displayCF dist sides r ≠ displayCF dist sides r') :

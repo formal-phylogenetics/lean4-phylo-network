@@ -6,6 +6,7 @@ public import Phylogenetics.NMSC.TreeCF
 public import Phylogenetics.Network.CutHierarchy
 public import Phylogenetics.NMSC.Witness
 public import Phylogenetics.NMSC.DisplayedTreeModel
+public import PhyloNetwork.NMSCChain.AtRoot
 
 /-!
 # The chain of the network multispecies coalescent, on a concrete network
@@ -129,22 +130,6 @@ theorem cherryMass_eq_sum_rootMass (inj : V → Finset (Finset X)) (r : QuartetT
   refine sum_congr rfl fun top _ => ?_
   rw [mul_sum]
 
-variable (N) in
-/-- The forest `F` injected at the root. -/
-def atRoot (F : Finset (Finset X)) : V → Finset (Finset X) := fun v => if v = N.root then F else ∅
-
-omit [Fintype V] [Fintype E] [Fintype X] in
-theorem validInj_atRoot {F : Finset (Finset X)} (hF : IsGoodForest F) : ValidInj (atRoot N F) := by
-  refine ⟨fun v => ?_, fun u v huv => disjoint_left.2 fun x hxu hxv => ?_⟩
-  · unfold atRoot
-    split_ifs
-    · exact hF
-    · exact isGoodForest_empty
-  · by_cases hu : u = N.root
-    · have hv : v ≠ N.root := fun h => huv (hu.trans h.symm)
-      simp [atRoot, hv] at hxv
-    · simp [atRoot, hu] at hxu
-
 /-- With the forest `F` injected at the root, the arcs below carry nothing. -/
 theorem injDist_atRoot (hN : N.IsPhylogenetic) (hθ : N.IsNormalized θ) (hρ : 0 ≤ ρ)
     {F : Finset (Finset X)} (hF : IsGoodForest F) (H : Finset (Finset X)) :
@@ -163,7 +148,7 @@ theorem injDist_atRoot (hN : N.IsPhylogenetic) (hθ : N.IsNormalized θ) (hρ : 
           by_contra hne
           obtain ⟨A, hA⟩ := ne_empty_iff_nonempty.symm.2 hne
           have het : N.graph.target e ∈ univ.erase N.root :=
-            mem_erase.2 ⟨target_ne_root hN e, mem_univ _⟩
+            mem_erase.2 ⟨hN.target_ne_root e, mem_univ _⟩
           obtain ⟨x, hx⟩ := (hFr.good_top e het).1.1 A hA
           obtain ⟨u, hu, hxu⟩ := hFr.below e het x (mem_lineages.2 ⟨A, hA, hx⟩)
           by_cases hur : u = N.root
@@ -254,7 +239,7 @@ theorem meanOn_of_forall_ne (hN : N.IsPhylogenetic) (inj : V → Finset (Finset 
     ext v
     simp [hD]
   have hall : (univ.filter fun f => N.graph.target f ∈ D) = univ :=
-    filter_true_of_mem fun f _ => (hD _).2 (target_ne_root hN f)
+    filter_true_of_mem fun f _ => (hD _).2 (hN.target_ne_root f)
   unfold meanOn
   rw [hall, card_univ, mul_comm, mul_div_assoc, div_self, mul_one, hDe]
   exact pow_ne_zero _ (pow_ne_zero _ card_forests_pos.ne')
@@ -490,13 +475,7 @@ theorem stepOf_eq_sum (v : V) (F : Finset (Finset X)) (ψ : (E → Finset (Finse
   refine sum_congr rfl fun a _ => ?_
   field_simp
 
-omit [Fintype V] [Fintype E] [Fintype X] [DecidableEq X] in
-/-- The weight of all lineages on a parent of inheritance one. -/
-theorem allocationWeight_const_one {R P : Type*} [Fintype R] [Fintype P] [DecidableEq P]
-    (hρ : 0 ≤ ρ) {γ : P → ℝ} {e : P} (he : γ e = 1) : allocationWeight ρ γ (fun _ : R => e) = 1 := by
-  rcases isEmpty_or_nonempty R with hR | hR
-  · simp [allocationWeight]
-  · exact allocationWeight_const_eq_one hρ he
+@[deprecated (since := "2026-12-14")] alias allocationWeight_const_one := NMSC.allocationWeight_const_eq_one
 
 omit [Fintype V] [Fintype E] in
 /-- All the roots on the parent `p`: all the forest is on it. -/
@@ -556,7 +535,7 @@ theorem stepOf_unique_det (hρ : 0 ≤ ρ) {v : V} {e : E} (he : N.graph.target 
   set p : {e // N.graph.target e = v} := ⟨e, he⟩ with hp
   rw [stepOf_eq_sum, Fintype.sum_eq_single (fun _ => p)
     fun a ha => absurd (funext fun r => Subtype.ext (hu _ (a r).property)) ha]
-  rw [allocationWeight_const_one hρ (γ := fun e : {e // N.graph.target e = v} => θ.inheritance e.val)
+  rw [allocationWeight_const_eq_one hρ (γ := fun e : {e // N.graph.target e = v} => θ.inheritance e.val)
     hγ, one_mul]
   have hbe : ∀ f ∈ arcsInto N v, assignedForest N F v (fun _ => p) f = F := fun f hf => by
     rw [hu f (mem_arcsInto.1 hf)]
@@ -580,7 +559,7 @@ theorem stepOf_unique_two (hρ : 0 ≤ ρ) {v : V} {e : E} (he : N.graph.target 
   set p : {e // N.graph.target e = v} := ⟨e, he⟩ with hp
   rw [stepOf_eq_sum, Fintype.sum_eq_single (fun _ => p)
     fun a ha => absurd (funext fun r => Subtype.ext (hu _ (a r).property)) ha]
-  rw [allocationWeight_const_one hρ (γ := fun e : {e // N.graph.target e = v} => θ.inheritance e.val)
+  rw [allocationWeight_const_eq_one hρ (γ := fun e : {e // N.graph.target e = v} => θ.inheritance e.val)
     hγ, one_mul]
   have hbe : ∀ f ∈ arcsInto N v, assignedForest N F v (fun _ => p) f = F := fun f hf => by
     rw [hu f (mem_arcsInto.1 hf)]
@@ -1103,8 +1082,9 @@ namespace Phylogenetics.FinFour
 /-! ### The quartet trees and the forests on `Fin 4` -/
 
 /-- A quartet tree on `Fin 4` has all the taxa. -/
+@[deprecated QuartetTree.taxa_eq_univ +typeChanged (since := "2026-12-14")]
 theorem taxa_eq_univ (s : QuartetTree (Fin 4)) : s.taxa = univ :=
-  eq_univ_of_card _ (by rw [QuartetTree.card_taxa]; rfl)
+  QuartetTree.taxa_eq_univ (Fintype.card_fin 4) s
 
 /-- The quartet tree `ab|cd`. -/
 def abcd : QuartetTree (Fin 4) := ⟨{{0, 1}, {2, 3}}, by unfold IsQuartetTree; decide⟩

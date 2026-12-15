@@ -3,6 +3,7 @@ module
 public import PhyloNetwork.Testing.Defs
 public import PhyloNetwork.Testing.IID
 public import PhyloNetwork.Testing.Tails
+public import Phylogenetics.Coalescent.Trace
 
 /-!
 # Gene trees with missing taxa
@@ -62,6 +63,19 @@ theorem displays_restrictSides {S : Finset X} {T : Finset (Finset X)} {s : Quart
     exact ⟨A, hA, by rwa [key] at hd⟩
   · rintro ⟨A, hA, hd⟩
     exact ⟨A ∩ S, mem_image.2 ⟨A, hA, rfl⟩, by rwa [key]⟩
+
+omit [Fintype X] in
+/-- Without its empty side, the tree induced on `S` is the trace of the tree on `S`, the root library's
+`traceForest`. -/
+theorem filter_nonempty_restrictSides (S : Finset X) (T : Finset (Finset X)) :
+    (restrictSides S T).filter Finset.Nonempty = traceForest S T := by
+  ext D
+  simp only [restrictSides, traceForest, mem_filter, mem_image]
+  constructor
+  · rintro ⟨⟨A, hA, rfl⟩, hne⟩
+    exact ⟨A, ⟨hA, hne⟩, rfl⟩
+  · rintro ⟨A, ⟨hA, hne⟩, rfl⟩
+    exact ⟨⟨A, hA, rfl⟩, hne⟩
 
 omit [Fintype Γ] [Fintype X] in
 /-- `quartetCountOn` is Step 1 on the gene trees induced on the taxa kept. Under the network multispecies coalescent, a gene tree on a subset of

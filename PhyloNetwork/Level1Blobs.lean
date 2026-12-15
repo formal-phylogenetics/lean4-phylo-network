@@ -1,6 +1,7 @@
 module
 
 public import Phylogenetics.Network.Cuts
+public import Phylogenetics.Graph.Tree
 public import Phylogenetics.Network.Quartets
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
@@ -45,17 +46,13 @@ theorem transGen_of_arc_reaches {e : E} {w : V} (h : N.graph.Reaches (N.graph.ta
     Relation.TransGen N.graph.Adj (N.graph.source e) w :=
   Relation.TransGen.head' ⟨e, rfl, rfl⟩ h
 
-omit [Fintype X] [DecidableEq X] in
-theorem not_reaches_source (hN : N.IsPhylogenetic) (e : E) :
-    ¬ N.graph.Reaches (N.graph.target e) (N.graph.source e) :=
-  fun h => hN.acyclic _ (transGen_of_arc_reaches h)
+@[deprecated (since := "2026-12-14")] alias not_reaches_source :=
+  RootedNetwork.IsPhylogenetic.not_reaches_target_source
 
 omit [Fintype X] [DecidableEq X] in
-theorem target_ne_source (hN : N.IsPhylogenetic) (e : E) : N.graph.target e ≠ N.graph.source e := by
-  intro h
-  apply not_reaches_source hN e
-  rw [h]
-  exact Relation.ReflTransGen.refl
+@[deprecated RootedNetwork.IsPhylogenetic.source_ne_target +typeChanged (since := "2026-12-14")]
+theorem target_ne_source (hN : N.IsPhylogenetic) (e : E) : N.graph.target e ≠ N.graph.source e :=
+  (hN.source_ne_target e).symm
 
 omit [Fintype X] [DecidableEq X] in
 /-- In a finite acyclic graph, a nonempty set of vertices has a sink-most member. -/
@@ -81,44 +78,18 @@ theorem exists_source (hN : N.IsPhylogenetic) {S : Set V} (hS : S.Nonempty) :
   obtain ⟨u, hu, hmin⟩ := hwf.has_min S hS
   exact ⟨u, hu, fun w hw => hmin w hw⟩
 
-omit [Fintype X] [DecidableEq X] in
-/-- Every vertex has a taxon below it. -/
-theorem exists_leaf_below (hN : N.IsPhylogenetic) (u : V) : ∃ x, N.graph.Reaches u (N.leaf x) := by
-  have := hN.finite_arcs
-  obtain ⟨w, hw, hmin⟩ := exists_sink hN (S := {w | N.graph.Reaches u w}) ⟨u, .refl⟩
-  have h0 : N.graph.outdegree w = 0 := by
-    rw [DirectedMultigraph.outdegree_eq_zero_iff]
-    intro e he
-    have hu : N.graph.Reaches u (N.graph.target e) := by
-      refine Relation.ReflTransGen.trans hw ?_
-      rw [← he]
-      exact reaches_of_arc N e
-    refine hmin _ hu (Relation.TransGen.single ⟨e, he, rfl⟩)
-  obtain ⟨x, rfl⟩ := (hN.leaves w).mp h0
-  exact ⟨x, hw⟩
+@[deprecated (since := "2026-12-14")] alias exists_leaf_below := RootedNetwork.exists_reaches_leaf
 
 /-! ### Avoiding an arc -/
 
-omit [Fintype X] [DecidableEq X] in
-theorem reaches_of_avoidingReach {e : E} {a b : V} (h : N.AvoidingReach e a b) :
-    N.graph.Reaches a b :=
-  Relation.ReflTransGen.mono (r := fun a b => ∃ f, f ≠ e ∧ N.graph.source f = a ∧ N.graph.target f = b)
-    (p := N.graph.Adj) (fun _ _ ⟨f, _, hs, ht⟩ => ⟨f, hs, ht⟩) _ _ h
+@[deprecated (since := "2026-12-14")] alias reaches_of_avoidingReach := RootedNetwork.AvoidingReach.reaches
 
 omit [Fintype X] [DecidableEq X] in
-/-- A path either avoids the arc `e` or passes through it. -/
+/-- A path either avoids the arc `e` or passes through it: the second half of
+`RootedNetwork.reaches_split`. -/
 theorem avoidingReach_or_reaches (e : E) {a b : V} (h : N.graph.Reaches a b) :
-    N.AvoidingReach e a b ∨ N.graph.Reaches (N.graph.target e) b := by
-  induction h with
-  | refl => exact Or.inl .refl
-  | @tail w b _ hwb ih =>
-    obtain ⟨f, rfl, rfl⟩ := hwb
-    rcases ih with ih | ih
-    · by_cases hf : f = e
-      · subst hf
-        exact Or.inr .refl
-      · exact Or.inl (ih.tail ⟨f, hf, rfl, rfl⟩)
-    · exact Or.inr (ih.tail ⟨f, rfl, rfl⟩)
+    N.AvoidingReach e a b ∨ N.graph.Reaches (N.graph.target e) b :=
+  (reaches_split e h).imp_right And.right
 
 omit [Fintype X] [DecidableEq X] in
 /-- A path avoiding `e` from outside the descendants of `c` into them has an entering arc other
@@ -132,29 +103,23 @@ theorem exists_entering_arc {e : E} {c a b : V} (h : N.AvoidingReach e a b)
   | @head a a' haa' _ ih =>
     obtain ⟨f, hfe, rfl, rfl⟩ := haa'
     by_cases hc : N.graph.Reaches c (N.graph.target f)
-    · exact ⟨f, hfe, ha, hc, reaches_of_avoidingReach ‹_›⟩
+    · exact ⟨f, hfe, ha, hc, AvoidingReach.reaches ‹_›⟩
     · exact ih hc
 
 /-! ### Bridges through descendants -/
 
 omit [Fintype X] [DecidableEq X] in
 /-- Only `e` crosses `S`, entering it: descendants of a member of `S` are in `S`. -/
+@[deprecated DirectedMultigraph.mem_of_reaches_of_cut +typeChanged (since := "2026-12-14")]
 theorem mem_of_reaches_of_cut {e : E} {S : Set V} (hS : ∀ f, N.graph.Crosses f S ↔ f = e)
-    (hs : N.graph.source e ∉ S) {a b : V} (ha : a ∈ S) (hab : N.graph.Reaches a b) : b ∈ S := by
-  induction hab with
-  | refl => exact ha
-  | @tail w b _ hwb ih =>
-    obtain ⟨f, rfl, rfl⟩ := hwb
-    by_contra hb
-    have := (hS f).mp (Or.inl ⟨ih, hb⟩)
-    subst this
-    exact hs ih
+    (hs : N.graph.source e ∉ S) {a b : V} (ha : a ∈ S) (hab : N.graph.Reaches a b) : b ∈ S :=
+  DirectedMultigraph.mem_of_reaches_of_cut hS hs hab ha
 
 omit [Fintype X] [DecidableEq X] in
 /-- Only `e` crosses `S`, entering it: the root is outside. -/
 theorem root_notMem_of_cut (hN : N.IsPhylogenetic) {e : E} {S : Set V}
     (hS : ∀ f, N.graph.Crosses f S ↔ f = e) (hs : N.graph.source e ∉ S) : N.root ∉ S :=
-  fun hr => hs (mem_of_reaches_of_cut hS hs hr (hN.root_reaches _))
+  fun hr => hs (DirectedMultigraph.mem_of_reaches_of_cut hS hs (hN.root_reaches _) hr)
 
 omit [Fintype X] [DecidableEq X] in
 /-- Only `e` crosses `S`, entering it: every member of `S` is below the target of `e`. -/
@@ -172,19 +137,11 @@ theorem reaches_of_mem_cut {e : E} {S : Set V} (hS : ∀ f, N.graph.Crosses f S 
       exact .refl
 
 omit [Fintype X] [DecidableEq X] in
-theorem crosses_compl_iff (f : E) (S : Set V) : N.graph.Crosses f Sᶜ ↔ N.graph.Crosses f S := by
-  simp only [DirectedMultigraph.Crosses, Set.mem_compl_iff, not_not]
-  tauto
+@[deprecated DirectedMultigraph.crosses_compl +typeChanged (since := "2026-12-14")]
+theorem crosses_compl_iff (f : E) (S : Set V) : N.graph.Crosses f Sᶜ ↔ N.graph.Crosses f S :=
+  N.graph.crosses_compl f S
 
-omit [Fintype X] [DecidableEq X] in
-/-- A singleton cut, oriented: its set contains the target of the arc and not its source. -/
-theorem exists_oriented_cut {e : E} (he : N.graph.underlying.IsBridge e) :
-    ∃ S : Set V, (∀ f, N.graph.Crosses f S ↔ f = e) ∧ N.graph.target e ∈ S ∧
-      N.graph.source e ∉ S := by
-  obtain ⟨S, hS⟩ := (N.graph.isBridge_iff e).1 he
-  rcases (hS e).mpr rfl with ⟨hs, ht⟩ | ⟨ht, hs⟩
-  · exact ⟨Sᶜ, fun f => (crosses_compl_iff f S).trans (hS f), ht, not_not.mpr hs⟩
-  · exact ⟨S, hS, ht, hs⟩
+@[deprecated (since := "2026-12-14")] alias exists_oriented_cut := DirectedMultigraph.exists_oriented_cut
 
 omit [Fintype X] [DecidableEq X] in
 /-- **An arc is a bridge exactly when no other arc enters the descendants of its target.** -/
@@ -193,8 +150,8 @@ theorem isBridge_iff_reaches (hN : N.IsPhylogenetic) (e : E) :
       N.graph.Reaches (N.graph.target e) (N.graph.source f) := by
   constructor
   · intro he f hfe hf
-    obtain ⟨S, hS, ht, hs⟩ := exists_oriented_cut he
-    have hft : N.graph.target f ∈ S := mem_of_reaches_of_cut hS hs ht hf
+    obtain ⟨S, hS, ht, hs⟩ := DirectedMultigraph.exists_oriented_cut he
+    have hft : N.graph.target f ∈ S := DirectedMultigraph.mem_of_reaches_of_cut hS hs hf ht
     have hfs : N.graph.source f ∈ S := by
       by_contra h
       exact hfe ((hS f).mp (Or.inr ⟨hft, h⟩))
@@ -206,7 +163,7 @@ theorem isBridge_iff_reaches (hN : N.IsPhylogenetic) (e : E) :
       · by_contra hfe
         exact hs (h f hfe ht)
     · rintro rfl
-      exact Or.inr ⟨.refl, not_reaches_source hN _⟩
+      exact Or.inr ⟨.refl, hN.not_reaches_target_source _⟩
 
 omit [Fintype X] [DecidableEq X] in
 /-- A bridge is the only arc crossing the descendants of its target. -/
@@ -219,7 +176,7 @@ theorem isBridge_crosses_iff (hN : N.IsPhylogenetic) {e : E} (he : N.graph.under
     · by_contra hfe
       exact hs (h f hfe ht)
   · rintro rfl
-    exact Or.inr ⟨.refl, not_reaches_source hN _⟩
+    exact Or.inr ⟨.refl, hN.not_reaches_target_source _⟩
 
 /-! ### Indegrees -/
 
@@ -258,7 +215,7 @@ theorem not_isBridge_of_two_le_indegree (hN : N.IsPhylogenetic) {e : E}
   obtain ⟨f, hfe, hf⟩ := exists_ne_target_eq he hN
   have := (isBridge_iff_reaches hN e).mp hb f hfe (by rw [hf]; exact .refl)
   rw [← hf] at this
-  exact not_reaches_source hN f this
+  exact hN.not_reaches_target_source f this
 
 omit [Fintype X] [DecidableEq X] in
 /-- If every arc leaving a vertex with at most one incoming arc is a bridge, so is the incoming arc. -/
@@ -291,9 +248,11 @@ theorem sameBlob_trans {u w z : V} (h : N.graph.blobSetoid u w) (h' : N.graph.bl
   Relation.ReflTransGen.trans h h'
 
 omit [Fintype X] [DecidableEq X] in
+/-- The ends of a non-bridge are in one blob: `DirectedMultigraph.quotient_eq_of_not_isBridge`, as a
+relation. -/
 theorem sameBlob_of_not_isBridge {e : E} (he : ¬ N.graph.underlying.IsBridge e) :
     N.graph.blobSetoid (N.graph.source e) (N.graph.target e) :=
-  Relation.ReflTransGen.single ⟨e, he, Or.inl ⟨rfl, rfl⟩⟩
+  Quotient.exact (N.graph.quotient_eq_of_not_isBridge he)
 
 omit [Fintype X] [DecidableEq X] in
 /-- Walks in a blob do not change the side of a singleton cut. -/
@@ -369,14 +328,7 @@ theorem exists_reticulation_or_forall_isBridge (hN : N.IsPhylogenetic) (v : V) :
   subst hvu
   exact hnb (huall f hf)
 
-omit [Fintype X] [DecidableEq X] in
-/-- No arc enters the root. -/
-theorem target_ne_root (hN : N.IsPhylogenetic) (g : E) : N.graph.target g ≠ N.root := by
-  intro hg
-  have := hN.finite_arcs
-  have h0 := hN.root_indegree
-  rw [DirectedMultigraph.indegree, Set.ncard_eq_zero] at h0
-  exact (Set.eq_empty_iff_forall_notMem.mp h0 g) hg
+@[deprecated (since := "2026-12-14")] alias target_ne_root := RootedNetwork.IsPhylogenetic.target_ne_root
 
 omit [Fintype X] [DecidableEq X] in
 /-- Only the root reaches the root. -/
@@ -384,7 +336,7 @@ theorem eq_root_of_reaches_root (hN : N.IsPhylogenetic) {u : V} (h : N.graph.Rea
     u = N.root := by
   rcases Relation.ReflTransGen.cases_tail h with heq | ⟨c, _, ⟨g, _, hg⟩⟩
   · exact heq.symm
-  · exact absurd hg (target_ne_root hN g)
+  · exact absurd hg (hN.target_ne_root g)
 
 omit [Fintype X] [DecidableEq X] in
 /-- A vertex with no outgoing arc other than the taxa: all arcs at a taxon are bridges. -/
@@ -408,24 +360,9 @@ theorem leaf_not_sameBlob (hN : N.IsPhylogenetic) {v h : V} (hh : N.graph.blobSe
 
 /-! ### Binary networks -/
 
-omit [Fintype X] [DecidableEq X] in
-theorem outdegree_le_two (hN : N.IsPhylogenetic) (hBin : N.IsBinary) (u : V) :
-    N.graph.outdegree u ≤ 2 := by
-  by_cases hu : u = N.root
-  · subst hu
-    exact hBin.1.le
-  · by_cases h0 : N.graph.outdegree u = 0
-    · omega
-    · have := hBin.2 u hu h0
-      have := hN.nonroot_indegree u hu
-      omega
+@[deprecated (since := "2026-12-14")] alias outdegree_le_two := RootedNetwork.outdegree_le_two_of_isBinary
 
-omit [Fintype X] [DecidableEq X] in
-theorem reticulation_ne_root (hN : N.IsPhylogenetic) {h : V} (hh : 2 ≤ N.graph.indegree h) :
-    h ≠ N.root := by
-  rintro rfl
-  rw [hN.root_indegree] at hh
-  omega
+@[deprecated (since := "2026-12-14")] alias reticulation_ne_root := RootedNetwork.ne_root_of_two_le_indegree
 
 omit [Fintype X] [DecidableEq X] in
 /-- A reticulation of a binary network has exactly one outgoing arc. -/
@@ -436,7 +373,7 @@ theorem outdegree_eq_one_of_reticulation (hN : N.IsPhylogenetic) (hBin : N.IsBin
     obtain ⟨x, rfl⟩ := (hN.leaves h).mp h0
     rw [hN.leaf_indegree] at hh
     omega
-  have := hBin.2 h (reticulation_ne_root hN hh) h0
+  have := hBin.2 h (ne_root_of_two_le_indegree hN hh) h0
   omega
 
 /-! ### Level-1 blobs -/
@@ -560,7 +497,7 @@ theorem dominates_of_below (hN : N.IsPhylogenetic) (hLevel : IsLevelOne N) {v h 
     (hxh : ¬ N.graph.Reaches h (N.leaf x)) : N.Dominates k x := by
   intro hav
   have hroot : ¬ N.graph.Reaches (N.graph.target k) N.root :=
-    fun hr => target_ne_root hN k (eq_root_of_reaches_root hN hr)
+    fun hr => hN.target_ne_root k (eq_root_of_reaches_root hN hr)
   obtain ⟨f, hfk, hs, ht, hfx⟩ := exists_entering_arc hav hroot hx
   have := target_eq_reticulation hN hLevel hh hh₂ hc hfk ht hs
   rw [this] at hfx
@@ -599,7 +536,7 @@ theorem not_sameBlob_of_reaches_exit (hN : N.IsPhylogenetic) {v : V} {k : E} (hk
     (hs : N.graph.blobSetoid v (N.graph.source k)) {w : V} (hw : N.graph.Reaches (N.graph.target k) w) :
     ¬ N.graph.blobSetoid v w := by
   intro hb
-  exact not_reaches_source hN k
+  exact hN.not_reaches_target_source k
     ((reaches_iff_of_sameBlob hN hk (sameBlob_trans (sameBlob_symm hb) hs)).mp hw)
 
 /-! ### Walks outside a blob -/
@@ -761,8 +698,8 @@ theorem not_reaches_of_blockWalk_of_entry {v a : V} {e : E}
     (hs : BlockWalk N v a (N.graph.source e)) (ht : ¬ BlockWalk N v a (N.graph.target e)) {u : V}
     (hu : N.graph.Reaches (N.graph.target e) u) : ¬ BlockWalk N v a u := by
   have hS' : ∀ f, N.graph.Crosses f {u | BlockWalk N v a u}ᶜ ↔ f = e :=
-    fun f => (crosses_compl_iff f _).trans (hS f)
-  exact mem_of_reaches_of_cut hS' (not_not.mpr hs) ht hu
+    fun f => (N.graph.crosses_compl f _).trans (hS f)
+  exact DirectedMultigraph.mem_of_reaches_of_cut hS' (not_not.mpr hs) hu ht
 
 omit [Fintype X] [DecidableEq X] in
 /-- With the cut edge entering the blob, the root is on the far side. -/
@@ -770,7 +707,7 @@ theorem blockWalk_root_of_entry {v a : V} {e : E} (hN : N.IsPhylogenetic)
     (hS : ∀ f, N.graph.Crosses f {u | BlockWalk N v a u} ↔ f = e)
     (hs : BlockWalk N v a (N.graph.source e)) : BlockWalk N v a N.root := by
   have hS' : ∀ f, N.graph.Crosses f {u | BlockWalk N v a u}ᶜ ↔ f = e :=
-    fun f => (crosses_compl_iff f _).trans (hS f)
+    fun f => (N.graph.crosses_compl f _).trans (hS f)
   have := root_notMem_of_cut hN hS' (not_not.mpr hs)
   exact not_not.mp this
 
@@ -878,7 +815,7 @@ theorem exists_arc_two_below [Fintype E] (hN : N.IsPhylogenetic) (hBin : N.IsBin
     · exact hexit k hk hc
   set Out : Finset E := univ.filter fun k => N.graph.source k = u with hOut
   have hOutcard : Out.card ≤ 2 := by
-    have := outdegree_le_two hN hBin u
+    have := outdegree_le_two_of_isBinary hN hBin u
     rw [DirectedMultigraph.outdegree] at this
     have heq : {e | N.graph.source e = u} = ((Out : Finset E) : Set E) := by
       ext e

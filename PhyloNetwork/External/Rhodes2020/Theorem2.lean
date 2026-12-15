@@ -410,7 +410,7 @@ from `u` to `y` joins `P`": there, `z` is in `B_v`. -/
 theorem exists_node_of_displays {T : Finset (Finset X)} (hS : IsSplitFamily T) {x y u z : X}
     (hxy : x ≠ y) (h4 : ({x, u, y, z} : Finset X).card = 4) (hd : Displays T (quartetTree x u y z h4)) :
     ∃ P ∈ pathNodes T x y, JoinsAt P x y u ∧ z ∈ blockOf P y := by
-  obtain ⟨hxu, -, -, huy, -, -⟩ := ne_of_card_four h4
+  obtain ⟨hxu, -, -, huy, -, -⟩ := Finset.ne_of_card_four h4
   obtain ⟨C, hC, hxC, huC, hyC, hzC⟩ := (TreeMetric.displays_quartetTree_iff hS h4).mp hd
   obtain ⟨P, hP, hu⟩ := exists_joinsAt hS hxy (Ne.symm hxu) huy
   obtain ⟨hV, -⟩ := mem_pathNodes.1 hP
@@ -426,7 +426,7 @@ theorem exists_node_of_unresolved {T : Finset (Finset X)} (hT : IsUnrootedTree T
     (h4 : ({x, y, u, z} : Finset X).card = 4)
     (hstar : ∀ s ∈ treesOn ({x, y, u, z} : Finset X), ¬ Displays T s) :
     ∃ P ∈ pathNodes T x y, JoinsAt P x y u ∧ JoinsAt P x y z ∧ blockOf P u ≠ blockOf P z := by
-  obtain ⟨hxy, hxu, hxz, hyu, hyz, huz⟩ := ne_of_card_four h4
+  obtain ⟨hxy, hxu, hxz, hyu, hyz, huz⟩ := Finset.ne_of_card_four h4
   obtain ⟨P, ⟨hP, hI⟩, -⟩ := existsUnique_center hT h4 hstar
   obtain ⟨hV, -⟩ := mem_multifurcations.1 hP
   have hone : ∀ B ∈ P, ∀ a ∈ ({x, y, u, z} : Finset X), ∀ b ∈ ({x, y, u, z} : Finset X),
@@ -442,16 +442,6 @@ theorem exists_node_of_unresolved {T : Finset (Finset X)} (hT : IsUnrootedTree T
       (mem_blockOf hV z))⟩
 
 omit [Fintype X] in
-/-- A set of two taxa containing `x` is `{x, u}`. -/
-private theorem exists_eq_pair_of_mem {B : Finset X} {x : X} (hB : B.card = 2) (hx : x ∈ B) :
-    ∃ u, B = {x, u} := by
-  obtain ⟨a, b, -, rfl⟩ := Finset.card_eq_two.mp hB
-  simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-  rcases hx with rfl | rfl
-  · exact ⟨b, rfl⟩
-  · exact ⟨a, Finset.pair_comm _ _⟩
-
-omit [Fintype X] in
 /-- A quartet tree separating `x, y` is `xu|yz`. -/
 theorem exists_eq_quartetTree_of_separated {s : QuartetTree X} {x y : X} (h : Separated s x y) :
     ∃ u z, ∃ h4 : ({x, u, y, z} : Finset X).card = 4, s = quartetTree x u y z h4 := by
@@ -460,8 +450,8 @@ theorem exists_eq_quartetTree_of_separated {s : QuartetTree X} {x y : X} (h : Se
     simpa only [QuartetTree.taxa, Finset.mem_sup, id] using hx
   have hyC : y ∈ s.taxa \ B := Finset.mem_sdiff.2 ⟨hy, fun hyB => hno B hB ⟨hxB, hyB⟩⟩
   have hC := QuartetTree.sdiff_mem _ hB
-  obtain ⟨u, hu⟩ := exists_eq_pair_of_mem (s.card_of_mem hB) hxB
-  obtain ⟨z, hz⟩ := exists_eq_pair_of_mem (s.card_of_mem hC) hyC
+  obtain ⟨u, hu⟩ := Finset.exists_eq_pair_of_mem (s.card_of_mem hB) hxB
+  obtain ⟨z, hz⟩ := Finset.exists_eq_pair_of_mem (s.card_of_mem hC) hyC
   have ht : s.taxa = {x, u, y, z} := by
     rw [← Finset.union_sdiff_of_subset (QuartetTree.subset_taxa _ hB), hz, hu]
     ext t
@@ -475,7 +465,7 @@ omit [Fintype X] in
 /-- The quartet tree `xu|yz` separates `x, y`. -/
 theorem separated_quartetTree {x y u z : X} (h4 : ({x, u, y, z} : Finset X).card = 4) :
     Separated (quartetTree x u y z h4) x y := by
-  obtain ⟨-, hxy, hxz, huy, -, -⟩ := ne_of_card_four h4
+  obtain ⟨-, hxy, hxz, huy, -, -⟩ := Finset.ne_of_card_four h4
   refine ⟨by simp, by simp, ?_⟩
   simp only [quartetTree_val, Finset.mem_insert, Finset.mem_singleton]
   rintro B (rfl | rfl) ⟨h1, h2⟩
@@ -511,7 +501,7 @@ theorem qSet_eq_biUnion {T : Finset (Finset X)} (hT : IsUnrootedTree T) (hS : Is
       exact ⟨P, hP, Finset.mem_image.mpr ⟨{u, z}, mem_nodePairs_of_joinsAt_of_ne hP hu hz hne, rfl⟩⟩
     · -- the quartet `xu|yz`
       obtain ⟨u, z, h4, rfl⟩ := exists_eq_quartetTree_of_separated hsep
-      obtain ⟨-, -, -, -, huz, hyz⟩ := ne_of_card_four h4
+      obtain ⟨-, -, -, -, huz, hyz⟩ := Finset.ne_of_card_four h4
       obtain ⟨P, hP, hu, hzB⟩ := exists_node_of_displays hS hxy h4 hs
       refine ⟨P, hP, Finset.mem_image.mpr ⟨{u, z},
         mem_nodePairs_of_joinsAt hP hu hzB (Ne.symm hyz) huz, ?_⟩⟩
@@ -529,7 +519,7 @@ theorem qSet_eq_biUnion {T : Finset (Finset X)} (hT : IsUnrootedTree T) (hS : Is
       have huy : u ≠ y := fun e => hu.2 (e ▸ mem_blockOf hV y)
       have hzx : z ≠ x := fun e => hd _ (blockOf_mem hV y) (e ▸ hzB) (mem_blockOf hV y)
       have h4 : ({x, u, y, z} : Finset X).card = 4 :=
-        TreeMetric.card_four_of_ne (Ne.symm hux) hxy (Ne.symm hzx) huy huz (Ne.symm hzy)
+        Finset.card_four_of_ne (Ne.symm hux) hxy (Ne.symm hzx) huy huz (Ne.symm hzy)
       have hset : quartetOfPair x y {u, z} = {x, u, y, z} := by
         ext t
         simp only [quartetOfPair, Finset.mem_insert, Finset.mem_singleton]
@@ -543,7 +533,7 @@ theorem qSet_eq_biUnion {T : Finset (Finset X)} (hT : IsUnrootedTree T) (hS : Is
       have huy : u ≠ y := fun e => hu.2 (e ▸ mem_blockOf hV y)
       have hzx : z ≠ x := fun e => hz.1 (e ▸ mem_blockOf hV x)
       have hzy : z ≠ y := fun e => hz.2 (e ▸ mem_blockOf hV y)
-      exact ⟨TreeMetric.card_four_of_ne hxy (Ne.symm hux) (Ne.symm hzx) (Ne.symm huy) (Ne.symm hzy) huz,
+      exact ⟨Finset.card_four_of_ne hxy (Ne.symm hux) (Ne.symm hzx) (Ne.symm huy) (Ne.symm hzy) huz,
         by simp [quartetOfPair], by simp [quartetOfPair],
         Or.inl (not_displays_of_joinsAt_of_ne hP hu hz hne)⟩
 

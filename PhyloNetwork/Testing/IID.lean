@@ -1,5 +1,6 @@
 module
 
+public import Phylogenetics.Models.Distribution
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.Order.Filter.AtTopBot.Basic
@@ -14,10 +15,12 @@ to Mathlib's product measures, on which the central limit theorem applies.
 
 ## Main results
 
-* `IsDist`, `iidProb`, `iidProb_nonneg`, `iidProb_le_one`, `iidProb_mono`, `iidProb_not`, `iidProb_true`,
+* `iidProb`, `iidProb_nonneg`, `iidProb_le_one`, `iidProb_mono`, `iidProb_not`, `iidProb_true`,
   `iidProb_exists_le`, `iidProb_or_le`, `iidProb_sum_prod`.
 * `tendsto_iidProb_forall`, `tendsto_iidProb_of_imp`, `iidProb_weak_law`: limits.
-* `IsDist.toPMF`, `iidProb_eq_pi`: the bridge to product measures.
+* `iidProb_eq_pi`: the bridge to product measures.
+
+The distributions are the root library's `Phylogenetics.IsDist`, and their laws its `IsDist.toPMF`.
 -/
 
 @[expose] public noncomputable section
@@ -33,9 +36,6 @@ variable {Γ : Type*} [Fintype Γ]
 lie in the event `Ev`. -/
 def iidProb (dist : Γ → ℝ) (n : ℕ) (Ev : (Fin n → Γ) → Prop) : ℝ :=
   ∑ ω : Fin n → Γ, if Ev ω then ∏ i, dist (ω i) else 0
-
-/-- `dist` is a probability distribution. -/
-def IsDist (dist : Γ → ℝ) : Prop := (∀ g, 0 ≤ dist g) ∧ ∑ g, dist g = 1
 
 variable {dist : Γ → ℝ}
 
@@ -251,13 +251,6 @@ theorem iidProb_weak_law (hd : IsDist dist) (f : Γ → ℝ) {ε : ℝ} (hε : 0
   filter_upwards [eventually_gt_atTop 0] with n hn using iidProb_chebyshev hd f hε hn
 
 /-! ### The bridge to product measures -/
-
-/-- The distribution `dist`, as a `PMF`. -/
-def IsDist.toPMF (hd : IsDist dist) : PMF Γ :=
-  PMF.ofFintype (fun g => ENNReal.ofReal (dist g)) (by
-    rw [← ENNReal.ofReal_sum_of_nonneg fun g _ => hd.1 g, hd.2, ENNReal.ofReal_one])
-
-theorem IsDist.toPMF_apply (hd : IsDist dist) (g : Γ) : hd.toPMF g = ENNReal.ofReal (dist g) := rfl
 
 /-- `iidProb dist n Ev` is the probability of `Ev` under the `n`-fold product of the law of `dist`,
 for any σ-algebra on `Γ` with measurable singletons (on a finite type, the discrete one). -/

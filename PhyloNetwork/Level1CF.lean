@@ -2,6 +2,7 @@ module
 
 public import PhyloNetwork.Level1Blobs
 public import Phylogenetics.NMSC.TreeCF
+public import Phylogenetics.NMSC.DisplayedTreeModel
 public import Phylogenetics.Network.CutHierarchy
 public import Phylogenetics.Network.Cuts
 public import Phylogenetics.Network.Quartets
@@ -47,7 +48,7 @@ theorem dominates_of_isBridge (hN : N.IsPhylogenetic) {f : E} (hf : N.graph.unde
     (hb : N.IsBelow f x) : N.Dominates f x := by
   intro hav
   have hroot : ¬ N.graph.Reaches (N.graph.target f) N.root :=
-    fun hr => target_ne_root hN f (eq_root_of_reaches_root hN hr)
+    fun hr => hN.target_ne_root f (eq_root_of_reaches_root hN hr)
   obtain ⟨g, hgf, hs, ht, -⟩ := exists_entering_arc hav hroot hb
   exact hs ((isBridge_iff_reaches hN f).mp hf g hgf ht)
 
@@ -82,18 +83,7 @@ theorem displays_of_isBridge (hN : N.IsPhylogenetic) (s : QuartetTree X) {P : Fi
   rw [heq]
   exact hP
 
-omit [Fintype X] in
-/-- An induced cut-edge split: an arc dominates one of its cherries, with the other taxa not below it. -/
-theorem exists_separating_arc (hN : N.IsPhylogenetic) {s : QuartetTree X}
-    (hs : InducedCutSplit N s) :
-    ∃ P ∈ s.val, ∃ e, (∀ x ∈ P, N.Dominates e x) ∧ ∀ x ∈ s.taxa, x ∉ P → ¬ N.IsBelow e x := by
-  obtain ⟨B, hB, hcut⟩ := hs
-  obtain ⟨e, ⟨-, hd, hn⟩ | ⟨-, hd, hn⟩⟩ := (hasCutSplitOn_iff_separates hN _ _).1 hcut
-  · exact ⟨B, hB, e, fun x hx => hd x ⟨s.subset_taxa hB hx, hx⟩, fun x hx hxB => hn x ⟨hx, hxB⟩⟩
-  · refine ⟨s.taxa \ B, s.sdiff_mem hB, e,
-      fun x hx => hd x ⟨(mem_sdiff.1 hx).1, (mem_sdiff.1 hx).2⟩, fun x hx hxB => hn x ⟨hx, ?_⟩⟩
-    by_contra hxn
-    exact hxB (mem_sdiff.2 ⟨hx, hxn⟩)
+@[deprecated (since := "2026-12-14")] alias exists_separating_arc := RootedNetwork.exists_separating_arc
 
 section LevelOne
 
@@ -105,7 +95,7 @@ of its blob, which the target of the arc reaches. -/
 theorem indegree_source_le_one (hN : N.IsPhylogenetic) (hLevel : IsLevelOne N) {e : E}
     (he : ¬ N.graph.underlying.IsBridge e) : N.graph.indegree (N.graph.source e) ≤ 1 := by
   by_contra hc
-  exact not_reaches_source hN e (reaches_reticulation hN hLevel .refl (by omega)
+  exact hN.not_reaches_target_source e (reaches_reticulation hN hLevel .refl (by omega)
     (sameBlob_of_not_isBridge he))
 
 omit [Fintype X] in
@@ -142,7 +132,7 @@ theorem exists_fork (hN : N.IsPhylogenetic) (hLevel : IsLevelOne N) {s : Quartet
       (∀ x ∈ P, N.Dominates e x) ∧ (∀ x ∈ s.taxa, x ∉ P → ¬ N.IsBelow e x) ∧
       c ∈ s.taxa ∧ c ∉ P ∧ N.IsBelow f c ∧
       ∀ x ∈ s.taxa, x ∉ P → N.IsBelow f x → N.Dominates f x := by
-  obtain ⟨P, hP, e₀, hd₀, hn₀⟩ := exists_separating_arc hN hs
+  obtain ⟨P, hP, e₀, hd₀, hn₀⟩ := RootedNetwork.exists_separating_arc hN hs
   -- a highest separating arc
   obtain ⟨_, ⟨e, ⟨hd, hn⟩, rfl⟩, hmin⟩ := exists_source hN
     (S := N.graph.target '' {e | (∀ x ∈ P, N.Dominates e x) ∧ ∀ x ∈ s.taxa, x ∉ P → ¬ N.IsBelow e x})

@@ -18,6 +18,8 @@ Statistics and p-values of counts `c : QuartetTree X → ℝ` of the quartet tre
   (Mitchell, Allman, Rhodes 2019).
 * `cutStat`, `cutTail`, `cutPValue`: the test of the cut model (Allman, Baños, Mitchell, Rhodes 2024).
 * `IsT1Null`: the null hypothesis of the T1 test, for a concordance factor.
+* `RootedNetwork.IsNonCut`: concordance factors with three distinct values on four taxa, off the nulls
+  of the cut and T3 tests.
 * `chiSqOneTail`, `chiSqTwoTail`, `muZero`, `alphaZero`: test distributions and their parameters.
 
 ## References
@@ -143,5 +145,20 @@ def IsT1Null (p : QuartetTree X → ℝ) (s : QuartetTree X) : Prop :=
   (∀ r ∈ s.alternatives, p r ≤ p s) ∧ ∀ r ∈ s.alternatives, ∀ r' ∈ s.alternatives, p r = p r'
 
 end Tests
+
+namespace RootedNetwork
+
+variable {X : Type*} [Fintype X] [DecidableEq X]
+
+/-- The concordance factors `p` on the taxa `q` are *non-cut*: the three quartet trees on `q` have
+distinct values. This is Definition 15 of Allman, Baños, Mitchell, Rhodes 2023 (lean4-allman2023,
+`Allman2023/LargeNetworks/Rule.lean`), and the Big Cycle property of Definition 17 of Baños 2019
+(lean4-banos2019, `Banos2019/Coalescent.lean`, `BigCycleOn`). It is the hypothesis of
+`cutTest_alternative`, and it puts the concordance factors off model T3
+(`QuartetTests.not_isT3Null_of_isNonCut`). -/
+def IsNonCut (p : QuartetTree X → ℝ) (q : Finset X) : Prop :=
+  ∀ r ∈ treesOn q, ∀ r' ∈ treesOn q, r ≠ r' → p r ≠ p r'
+
+end RootedNetwork
 
 end Phylogenetics

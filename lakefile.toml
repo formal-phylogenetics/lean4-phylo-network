@@ -1,5 +1,5 @@
 name = "PhyloNetwork"
-version = "0.2.0"
+version = "0.3.0"
 keywords = ["math", "phylogenetics"]
 description = "What the formalizations of the papers on phylogenetic network estimation share: hypothesis tests on quartet concordance factors, level-1 blobs, induced splits, the chain of the network multispecies coalescent, and the sources several papers cite"
 defaultTargets = ["PhyloNetwork"]
@@ -13,7 +13,7 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "Phylogenetics"
 git = "https://github.com/formal-phylogenetics/lean4-phylogenetics"
-rev = "10b63503e039bd264af3d7a6f9b680b67d77fb00"
+rev = "20f36114cc17a2e4a40c12185693c7ceef19c1ce"
 
 [[require]]
 name = "mathlib"

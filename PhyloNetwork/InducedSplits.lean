@@ -6,6 +6,7 @@ public import Phylogenetics.Network.Quartets
 public import Phylogenetics.Tree.Metric
 public import Phylogenetics.Network.CutHierarchy
 public import Phylogenetics.Tree.Splits
+public import Phylogenetics.NMSC.DisplayedTreeModel
 
 /-!
 # Cut splits of induced networks, in the language of domination
@@ -14,9 +15,10 @@ public import Phylogenetics.Tree.Splits
   network induced on `a, b, c, d` (`PhyloNetwork.rdom_of_hasCutSplitOn`,
   `PhyloNetwork.inducedCutSplit_of_rdom`, `PhyloNetwork.exists_rdom_of_inducedCutSplit`).
 * `PhyloNetwork.Sep T P x y`: an edge of `T` inside `P` separates `x` from `y`; quartet trees as four taxa
-  (`PhyloNetwork.taxa_quartetTree`, `PhyloNetwork.exists_tuple`).
+  (`PhyloNetwork.exists_tuple`).
 * `PhyloNetwork.inducedCutSplit_of_mem`: a side of the tree of blobs is a cut split of the network induced
   on each quartet it resolves.
+* `PhyloNetwork.inducedCutSplit_unique`: four taxa have at most one induced cut-edge split.
 * `PhyloNetwork.eq_of_splitOffAt`: off a deletion, the arcs of two splits on four taxa are nested or disjoint, so the splits
   are one quartet tree. This is a step of the source's proof of Lemma 1 of Ané et al. 2024.
 
@@ -115,11 +117,10 @@ theorem pair_insert_comm (a b c d : X) : ({b, a, c, d} : Finset X) = {a, b, c, d
   tauto
 
 omit [Fintype X] in
+@[deprecated quartetTree_taxa (since := "2026-12-14")]
 theorem taxa_quartetTree {a b c d : X} (h : ({a, b, c, d} : Finset X).card = 4) :
-    (quartetTree a b c d h).taxa = {a, b, c, d} := by
-  ext z
-  simp [QuartetTree.taxa, quartetTree]
-  tauto
+    (quartetTree a b c d h).taxa = {a, b, c, d} :=
+  quartetTree_taxa a b c d h
 
 omit [Fintype X] in
 theorem inter_four {A : Finset X} {a b c d : X} (ha : a ∈ A) (hb : b ∈ A) (hc : c ∉ A)
@@ -143,9 +144,9 @@ theorem quartetTree_mem {T : Finset (Finset X)} {A : Finset X} {a b c d : X}
     (hab : Sep T A a b) (hcd : Sep T Aᶜ c d) :
     quartetTree a b c d h ∈ multipartitionQuartets T A := by
   have h₁ : A ∩ (quartetTree a b c d h).taxa = {a, b} := by
-    rw [taxa_quartetTree, inter_four ha hb hc hd]
+    rw [quartetTree_taxa, inter_four ha hb hc hd]
   have h₂ : Aᶜ ∩ (quartetTree a b c d h).taxa = {c, d} := by
-    rw [taxa_quartetTree, ← insert_pair_comm a b c d,
+    rw [quartetTree_taxa, ← insert_pair_comm a b c d,
       inter_four (mem_compl.2 hc) (mem_compl.2 hd) (fun h' => mem_compl.1 h' ha)
         (fun h' => mem_compl.1 h' hb)]
   simp only [multipartitionQuartets, bipartitionQuartets, mem_filter, mem_univ, true_and]
@@ -175,7 +176,7 @@ theorem exists_tuple {T : Finset (Finset X)} {A : Finset X} {s : QuartetTree X}
   have had : a ≠ d := fun h => hdj (a := a) (by simp) (by simp [h])
   have hbc : b ≠ c := fun h => hdj (a := b) (by simp) (by simp [h])
   have hbd : b ≠ d := fun h => hdj (a := b) (by simp) (by simp [h])
-  have hc4 := TreeMetric.card_four_of_ne hab hac had hbc hbd hcd
+  have hc4 := Finset.card_four_of_ne hab hac had hbc hbd hcd
   have htaxa : s.taxa = {a, b, c, d} := by
     ext z
     simp [QuartetTree.taxa, hsv]
@@ -231,7 +232,7 @@ theorem exists_tuple {T : Finset (Finset X)} {A : Finset X} {s : QuartetTree X}
     have hAc : Aᶜ ∩ s.taxa = {a, b} := by
       rw [htaxa, inter_four (mem_compl.2 hc) (mem_compl.2 hd) (fun h' => mem_compl.1 h' ha)
           (fun h' => mem_compl.1 h' hb)]
-    have hc4' := TreeMetric.card_four_of_ne hcd hac.symm hbc.symm had.symm hbd.symm hab
+    have hc4' := Finset.card_four_of_ne hcd hac.symm hbc.symm had.symm hbd.symm hab
     refine ⟨c, d, a, b, hc4', Subtype.ext ?_, ha, hb, hc, hd, ?_, ?_⟩
     · rw [hsv]
       simp [quartetTree, Finset.pair_comm]
@@ -244,11 +245,11 @@ theorem hasCutSplitOn_of_inducedCutSplit {a b c d : X} (h : ({a, b, c, d} : Fins
     (hi : InducedCutSplit N (quartetTree a b c d h)) :
     N.HasCutSplitOn (({a, b, c, d} : Finset X) : Set X) (({a, b} : Finset X) : Set X) := by
   obtain ⟨B, hB, hcut⟩ := hi
-  rw [taxa_quartetTree] at hcut
+  rw [quartetTree_taxa] at hcut
   simp only [quartetTree, mem_insert, mem_singleton] at hB
   rcases hB with rfl | rfl
   · exact hcut
-  · obtain ⟨_, hac, had, hbc, hbd, _⟩ := ne_of_card_four h
+  · obtain ⟨_, hac, had, hbc, hbd, _⟩ := Finset.ne_of_card_four h
     refine (hasCutSplitOn_congr ?_).1 ((hasCutSplitOn_compl _ _).2 hcut)
     ext z
     simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_inter_iff, Set.mem_compl_iff,
@@ -332,9 +333,9 @@ omit [Fintype X] in
 theorem inducedCutSplit_of_rdom (hN : N.IsPhylogenetic) {a b c d : X}
     (h : ({a, b, c, d} : Finset X).card = 4) (hr : RDom N a b c d) :
     InducedCutSplit N (quartetTree a b c d h) := by
-  obtain ⟨_, hac, had, hbc, hbd, _⟩ := ne_of_card_four h
+  obtain ⟨_, hac, had, hbc, hbd, _⟩ := Finset.ne_of_card_four h
   refine ⟨{a, b}, by simp [quartetTree], ?_⟩
-  rw [taxa_quartetTree, hasCutSplitOn_iff_separates hN]
+  rw [quartetTree_taxa, hasCutSplitOn_iff_separates hN]
   have hin : ∀ x, x ∈ ((({a, b, c, d} : Finset X) : Set X) ∩ (({a, b} : Finset X) : Set X)) →
       x = a ∨ x = b := by
     intro x hx
@@ -381,9 +382,30 @@ theorem exists_rdom_of_inducedCutSplit (hN : N.IsPhylogenetic) {s : QuartetTree 
     rwa [Finset.inter_eq_left.2 (s.subset_taxa hB)]
   obtain ⟨a, b, c, d, hc, rfl, ha, hb, hc', hd, hab, hcd⟩ :=
     exists_tuple (mem_multipartitionQuartets_empty hmem)
-  obtain ⟨_, hac, had, hbc, hbd, _⟩ := ne_of_card_four hc
+  obtain ⟨_, hac, had, hbc, hbd, _⟩ := Finset.ne_of_card_four hc
   exact ⟨a, b, c, d, hc, rfl,
     rdom_of_hasCutSplitOn hN hac had hbc hbd (hasCutSplitOn_of_inducedCutSplit hc h)⟩
+
+omit [Fintype X] in
+/-- **A set of four taxa has at most one induced cut-edge split.** A choice of a parent at each vertex
+but the root gives a tree that displays every induced cut-edge split
+(`RootedNetwork.displays_displayedSides_of_inducedCutSplit`), and a tree displays at most one quartet
+tree on four taxa. From lean4-allman2023 (`Allman2023/LargeNetworks/CutOrder.lean`), with the proof of
+lean4-nanuq (`Nanuq/ConcordanceFactors/Proposition9.lean`, `eq_of_inducedCutSplit`). -/
+theorem inducedCutSplit_unique (hN : N.IsPhylogenetic) {s s' : QuartetTree X}
+    (hs : InducedCutSplit N s) (hs' : InducedCutSplit N s') (h : s.taxa = s'.taxa) : s = s' := by
+  have := hN.finite_vertices
+  have := hN.finite_arcs
+  have : Fintype V := Fintype.ofFinite V
+  have : Fintype X := @Fintype.ofFinite X (Finite.of_injective _ hN.leaf_injective)
+  obtain ⟨x, -⟩ := card_pos.mp (by rw [s.card_taxa]; norm_num : 0 < s.taxa.card)
+  have : Nonempty X := ⟨x⟩
+  have hex : ∀ w : {w : V // w ≠ N.root}, ∃ e : E, N.graph.target e = w.val := fun w =>
+    (N.graph.one_le_indegree_iff _).1 (hN.nonroot_indegree _ w.2)
+  choose c₀ hc₀ using hex
+  let c : N.ParentChoice := fun w => ⟨c₀ w, hc₀ w⟩
+  exact (isUnrootedTree_displayedSides hN c).displays_unique
+    (displays_displayedSides_of_inducedCutSplit hN c hs) (displays_displayedSides_of_inducedCutSplit hN c hs') h
 
 end Quartets
 

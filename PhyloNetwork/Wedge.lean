@@ -340,9 +340,10 @@ end Paths
 
 section Undirected
 
-/-- The arc `e` joins `a` and `b`, in either direction. -/
+/-- The arc `e` joins `a` and `b`, in either direction: `DirectedMultigraph.Joins` on the graph of the
+network. -/
 def Joins (N : RootedNetwork V E X) (e : E) (a b : V) : Prop :=
-  (N.graph.source e = a ∧ N.graph.target e = b) ∨ (N.graph.source e = b ∧ N.graph.target e = a)
+  N.graph.Joins e a b
 
 /-- The vertex `z` is an end of the arc `e`. -/
 def Incident (N : RootedNetwork V E X) (e : E) (z : V) : Prop :=
@@ -1087,7 +1088,7 @@ theorem isDirPath_unique (hN : N.IsPhylogenetic) (hLevel : IsLevelOne N)
         sameBlob_of_reaches_of_reaches hN ha hb hP.reaches (reaches_of_arc N g)
       have hsh : N.graph.source g ≠ h := by
         intro hsh
-        exact not_reaches_source hN g (hsh ▸ reaches_reticulation hN hLevel hh hh₂ hb)
+        exact hN.not_reaches_target_source g (hsh ▸ reaches_reticulation hN hLevel hh hh₂ hb)
       rw [ih hs hsh hP hL]
 
 /-- **A level-1 blob of a binary network is a cycle**: two directed paths from its top `T` to its
@@ -1113,7 +1114,7 @@ theorem exists_blobCycle (hN : N.IsPhylogenetic) (hBin : N.IsBinary) (hLevel : I
   obtain ⟨T, hT, hTall⟩ := exists_top hN v
   have hin : N.graph.indegree h = 2 := by
     have h1 := outdegree_eq_one_of_reticulation hN hBin hh₂
-    have h2 := hBin.2 h (reticulation_ne_root hN hh₂) (by omega)
+    have h2 := hBin.2 h (ne_root_of_two_le_indegree hN hh₂) (by omega)
     omega
   obtain ⟨k₁, k₂, hne, hset⟩ := Set.ncard_eq_two.mp hin
   have harcs : ∀ f, N.graph.target f = h ↔ f = k₁ ∨ f = k₂ := fun f => by
@@ -1166,12 +1167,12 @@ theorem source₁_sameBlob (hN : N.IsPhylogenetic) (C : BlobCycle N v h T k₁ k
 
 omit [Fintype V] [Fintype E] in
 theorem source₁_ne (hN : N.IsPhylogenetic) (C : BlobCycle N v h T k₁ k₂ pL pR) :
-    N.graph.source k₁ ≠ h := fun hc => target_ne_source hN k₁ (C.target₁.trans hc.symm)
+    N.graph.source k₁ ≠ h := fun hc => hN.source_ne_target k₁ (C.target₁.trans hc.symm).symm
 
 omit [Fintype V] [Fintype E] in
 theorem not_reaches_of_target₁ (hN : N.IsPhylogenetic) (C : BlobCycle N v h T k₁ k₂ pL pR) :
     ¬ N.graph.Reaches h (N.graph.source k₁) := fun hc =>
-  not_reaches_source hN k₁ (C.target₁ ▸ hc)
+  hN.not_reaches_target_source k₁ (C.target₁ ▸ hc)
 
 omit [Fintype V] [Fintype E] in
 theorem top_ne (hN : N.IsPhylogenetic) (C : BlobCycle N v h T k₁ k₂ pL pR) : T ≠ h := fun hc =>
@@ -1259,8 +1260,8 @@ theorem eq_of_towards (hN : N.IsPhylogenetic) (hLevel : IsLevelOne N)
     (htg : Towards N k₁ g) : f = g := by
   rcases htf with rfl | htf <;> rcases htg with rfl | htg
   · rfl
-  · exact absurd (hs ▸ htg) (not_reaches_source hN g)
-  · exact absurd (hs ▸ htf) (not_reaches_source hN f)
+  · exact absurd (hs ▸ htg) (hN.not_reaches_target_source g)
+  · exact absurd (hs ▸ htf) (hN.not_reaches_target_source f)
   · obtain ⟨Bf, hBf⟩ := exists_isDirPath htf
     obtain ⟨Bg, hBg⟩ := exists_isDirPath htg
     have hpf : N.IsDirPath (N.graph.source f) (f :: Bf) (N.graph.source k₁) := ⟨rfl, hBf⟩
@@ -1301,7 +1302,7 @@ theorem degLeTwo (hN : N.IsPhylogenetic) (hLevel : IsLevelOne N)
       intro x hx hi
       rcases hi with hi | hi
       · exact absurd (hi ▸ reaches_reticulation hN hLevel C.reticulation hh₂ (mem_blobArcs_iff.1 hx).2)
-          (not_reaches_source hN x)
+          (hN.not_reaches_target_source x)
       · exact C.arcs x hi
     rcases hin hf if' with h₁ | h₁ <;> rcases hin hg ig with h₂ | h₂ <;>
       rcases hin hk ik with h₃ | h₃
@@ -1316,7 +1317,7 @@ theorem degLeTwo (hN : N.IsPhylogenetic) (hLevel : IsLevelOne N)
       intro x hx hi
       rcases hi with hi | hi
       · exact hi
-      · exact absurd (hi ▸ C.top_reaches _ (mem_blobArcs_iff.1 hx).1) (not_reaches_source hN x)
+      · exact absurd (hi ▸ C.top_reaches _ (mem_blobArcs_iff.1 hx).1) (hN.not_reaches_target_source x)
     have hsg : N.graph.source f = N.graph.source g := (hout hf if').trans (hout hg ig).symm
     have hsk : N.graph.source f = N.graph.source k := (hout hf if').trans (hout hk ik).symm
     have hgk' : N.graph.source g = N.graph.source k := hsg.symm.trans hsk
@@ -1464,7 +1465,7 @@ theorem mem_of_arc (hN : N.IsPhylogenetic) (hLevel : IsLevelOne N)
       IsWedgePath.of_disjoint hA (hA'.append ⟨rfl, hB⟩) rfl (by simp)
     have hw₂ : N.IsWedgePath (N.graph.source k₁) T T pL [] :=
       IsWedgePath.of_disjoint hA C.left rfl (by simp)
-    have hne : N.graph.source k₁ ≠ T := fun hc => not_reaches_source hN f
+    have hne : N.graph.source k₁ ≠ T := fun hc => hN.not_reaches_target_source f
       (hc ▸ hB.reaches |>.trans hA'.reaches)
     have := (wedgePath_unique hN hLevel hh₂ C (C.source₁_sameBlob hN) C.top
       (C.source₁_ne hN) (C.top_ne hN) hne hw₁ hw₂).2.1
@@ -1694,7 +1695,7 @@ theorem IsAttachment.exists_attachPath (hN : N.IsPhylogenetic) (hx : ¬ N.graph.
     have hz' := (isDirPath_cons.mpr ⟨rfl, hl⟩ : N.IsDirPath _ (k :: l) _).reaches_of_mem_map hz
     rcases List.mem_cons.mp hz with rfl | hz₁
     · exact h₂
-    · exact mem_of_reaches_of_cut hS hnK h₂ (hl.reaches_of_mem_map hz₁).1
+    · exact DirectedMultigraph.mem_of_reaches_of_cut hS hnK (hl.reaches_of_mem_map hz₁).1 h₂
   · -- the cut edge enters the blob: the summit is in the block
     rcases hkind with h' | ⟨htop, hno⟩
     · exact (not_reaches_of_blockWalk_of_entry hS h₂
@@ -1992,7 +1993,7 @@ theorem false_of_three_out_arcs (hN : N.IsPhylogenetic) (hBin : N.IsBinary) {u :
     (h₁₂ : g₁ ≠ g₂) (h₁₃ : g₁ ≠ g₃) (h₂₃ : g₂ ≠ g₃) (s₁ : N.graph.source g₁ = u)
     (s₂ : N.graph.source g₂ = u) (s₃ : N.graph.source g₃ = u) : False := by
   have := hN.finite_arcs
-  have hle := outdegree_le_two hN hBin u
+  have hle := outdegree_le_two_of_isBinary hN hBin u
   have hcard : ({g₁, g₂, g₃} : Set E).ncard = 3 :=
     Set.ncard_eq_three.mpr ⟨g₁, g₂, g₃, h₁₂, h₁₃, h₂₃, rfl⟩
   have hsub : ({g₁, g₂, g₃} : Set E) ⊆ {e | N.graph.source e = u} := by
@@ -2187,7 +2188,7 @@ theorem BlobCycle.exists_cut_of_left (hN : N.IsPhylogenetic) (hLevel : IsLevelOn
       · exact absurd (Relation.ReflTransGen.tail hs ⟨f, rfl, rfl⟩) ht
       · by_contra hfe
         have htf : N.graph.blobSetoid v (N.graph.target f) := sameBlob_trans hbe (sameBlob_of_entering hN ht hs)
-        have hnb : ¬ N.graph.underlying.IsBridge f := fun hbr => not_reaches_source hN e
+        have hnb : ¬ N.graph.underlying.IsBridge f := fun hbr => hN.not_reaches_target_source e
           ((Relation.ReflTransGen.trans ht (reaches_of_sameBlob hN hbr
             (sameBlob_trans (sameBlob_symm htf) C.top))).trans (C.left.reaches_of_mem he).1)
         have hsf : N.graph.blobSetoid v (N.graph.source f) :=
@@ -2199,7 +2200,7 @@ theorem BlobCycle.exists_cut_of_left (hN : N.IsPhylogenetic) (hLevel : IsLevelOn
         · obtain ⟨A, B, heq, hA', hB⟩ := C.left.split_of_mem he
           rw [heq, List.mem_append, List.mem_cons] at hfL
           rcases hfL with hfA | rfl | hfB
-          · exact not_reaches_source hN e (Relation.ReflTransGen.trans ht (hA'.reaches_of_mem hfA).2)
+          · exact hN.not_reaches_target_source e (Relation.ReflTransGen.trans ht (hA'.reaches_of_mem hfA).2)
           · exact hfe rfl
           · exact hs (hB.reaches_of_mem hfB).1
         · rcases List.mem_cons.mp (C.swap.mem_left_of_reaches hN hLevel hh₂ hbe
@@ -2207,7 +2208,7 @@ theorem BlobCycle.exists_cut_of_left (hN : N.IsPhylogenetic) (hLevel : IsLevelOn
           · exact C.left.start_notMem hA (h' ▸ List.mem_map_of_mem he)
           · exact C.disjoint _ (List.mem_map_of_mem he) h'
     · rintro rfl
-      exact Or.inr ⟨.refl, not_reaches_source hN _⟩
+      exact Or.inr ⟨.refl, hN.not_reaches_target_source _⟩
   have hPcard : ({x₁, x₂} : Finset X).card = 2 := Finset.card_pair hne.symm
   have hPY : ({x₁, x₂} : Finset X) ⊆ Y := by
     intro z hz

@@ -10,10 +10,11 @@ This repository is a hub of inference in the collection rooted at
 library [`PhyloNetwork`](PhyloNetwork), for what two or more of its papers share, and the catalog of
 the papers, [`catalog/papers.toml`](catalog/papers.toml), from
 which the status and the checklist below are generated. The library has hypothesis tests on quartet
-concordance factors (Mitchell, Allman, Rhodes 2019), the blobs, wedge paths and blocks of level-1
-networks, cut splits of induced networks, the chain of the network multispecies coalescent on a
-concrete network, and the results of Rhodes 2020 and Huber et al. 2025 that several papers cite; its
-[README](PhyloNetwork/README.md) lists the modules. What only the papers on the tree of blobs, a
+concordance factors (Mitchell, Allman, Rhodes 2019) and non-cut concordance factors, the blobs, wedge
+paths and blocks of level-1 networks, cut splits of induced networks and their uniqueness on four
+taxa, the chain of the network multispecies coalescent on a concrete network, the results of Rhodes
+2020 and Huber et al. 2025 that several papers cite, and the network of Fig. 1 of Solís-Lemus, Yang,
+Ané 2016 with its concordance factors; its [README](PhyloNetwork/README.md) lists the modules. What only the papers on the tree of blobs, a
 step of network estimation, share is in the library `TreeOfBlobs` of
 [lean4-phylo-tree-of-blobs](https://github.com/formal-phylogenetics/lean4-phylo-tree-of-blobs), which
 they require besides this one.
@@ -311,7 +312,8 @@ and checks that the status and the checklist above are current.
   maintainer's list of papers.
 - Formalization: the library by Claude Opus 5.5 in Claude Code, with the formalize-math-paper skill;
   its modules were first written for the papers on the tree of blobs, in lean4-phylo-tree-of-blobs,
-  whose history records how. Each paper's repository credits its own.
+  whose history records how, and the declarations that come from the papers' repositories name them
+  in their docstrings. Each paper's repository credits its own.
 - Review: no person has reviewed the proofs; Lean's kernel checks them.
 
 ## License

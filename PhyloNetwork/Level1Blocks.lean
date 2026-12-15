@@ -2,6 +2,7 @@ module
 
 public import PhyloNetwork.Level1Blobs
 public import PhyloNetwork.Wedge
+public import PhyloNetwork.External.HuberEtAl2025.Theorem51
 public import Phylogenetics.Network.Cuts
 public import Phylogenetics.Network.Quartets
 public import Phylogenetics.Tree.Splits
@@ -143,6 +144,36 @@ theorem isTreelike_of_hasCutSplitOn {Y P : Finset X} (hY : Y.card = 4) (hPY : P 
   refine ⟨s, by simp [treesOn, hs], P, by simp [s], ?_⟩
   rw [hs]
   exact h
+
+omit [Fintype V] [Fintype E] in
+/-- **Four taxa with two on each side of a cut edge are treelike**: TOB-QMC's Lemma 2, which is
+Theorem 5.1 of Huber et al. 2025 (`External.HuberEtAl2025.theorem5_1_forward`), applied to the edge.
+From lean4-tob-qmc (`TobQmc/FalsePositives/Level1.lean`) and lean4-nanuq
+(`Nanuq/ConcordanceFactors/Proposition9.lean`). -/
+theorem isTreelike_of_hasCutSplit (hN : N.IsPhylogenetic) {A Y : Finset X}
+    (hA : N.HasCutSplit (A : Set X)) (hY : Y.card = 4) (hYA : (A ∩ Y).card = 2) : IsTreelike N Y := by
+  obtain ⟨a₁, a₂, hne, h12⟩ := card_eq_two.mp hYA
+  have hin : ∀ a ∈ ({a₁, a₂} : Finset X), a ∈ A ∧ a ∈ Y := by
+    intro a ha
+    rw [← h12] at ha
+    exact mem_inter.mp ha
+  have hPY : ({a₁, a₂} : Finset X) ⊆ Y := fun a ha => (hin a ha).2
+  have hQ : (Y \ {a₁, a₂}).card = 2 := by
+    rw [card_sdiff_of_subset hPY, hY, card_pair hne]
+  obtain ⟨b₁, b₂, -, hb⟩ := card_eq_two.mp hQ
+  have hout : ∀ b ∈ Y \ {a₁, a₂}, b ∉ A := by
+    intro b hb hbA
+    obtain ⟨hbY, hbP⟩ := mem_sdiff.mp hb
+    exact hbP (by rw [← h12]; exact mem_inter.mpr ⟨hbA, hbY⟩)
+  have hcut := External.HuberEtAl2025.theorem5_1_forward hN hA (hin a₁ (by simp)).1 (hin a₂ (by simp)).1
+    (hout b₁ (by rw [hb]; simp)) (hout b₂ (by rw [hb]; simp))
+  have hYeq : ({a₁, a₂, b₁, b₂} : Finset X) = Y := by
+    rw [← union_sdiff_of_subset hPY, hb]
+    ext z
+    simp only [mem_union, mem_insert, mem_singleton]
+    tauto
+  rw [hYeq] at hcut
+  exact isTreelike_of_hasCutSplitOn hY hPY (card_pair hne) hcut
 
 omit [Fintype V] [Fintype E] in
 /-- **The representation bridge on four taxa.** `Y` is treelike exactly when a cut edge of the subnetwork on

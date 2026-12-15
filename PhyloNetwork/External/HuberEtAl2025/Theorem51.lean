@@ -44,10 +44,7 @@ theorem dominates_of_above (hN : N.IsPhylogenetic) (he : N.Dominates e x) (he' :
   have h₃ : N.graph.Reaches (N.graph.target e) (N.graph.target e') := habove.tail ⟨e', rfl, rfl⟩
   exact he (h₂.trans (avoidingReach_of_target_reaches hN.acyclic h₃ (he'.isBelow hN)))
 
-omit [Fintype X] [DecidableEq X] in
-/-- What is below a lower arc is below a higher one. -/
-theorem IsBelow.of_above (habove : N.graph.Reaches (N.graph.target e) (N.graph.source e')) (hy : N.IsBelow e' y) : N.IsBelow e y :=
-  (habove.tail ⟨e', rfl, rfl⟩).trans hy
+@[deprecated (since := "2026-12-14")] alias IsBelow.of_above := RootedNetwork.IsBelow.of_above
 
 omit [Fintype X] [DecidableEq X] in
 /-- If every arc dominating `L` has a taxon of `Q` below it, one taxon of `Q` is below them all: they are a chain, and it is below the lowest. -/
@@ -77,10 +74,10 @@ theorem exists_isBelow_all (hN : N.IsPhylogenetic) {L Q : Finset X} (hL : L.None
         · refine ⟨e₂, h₃, fun z hz hb => ?_⟩
           rcases Finset.mem_cons.1 hz with rfl | hz
           · exact h₄ hb
-          · exact h₂ z hz (IsBelow.of_above ha hb)
+          · exact h₂ z hz (RootedNetwork.IsBelow.of_above ha hb)
         · refine ⟨e₁, h₁, fun z hz hb => ?_⟩
           rcases Finset.mem_cons.1 hz with rfl | hz
-          · exact h₄ (IsBelow.of_above ha hb)
+          · exact h₄ (RootedNetwork.IsBelow.of_above ha hb)
           · exact h₂ z hz hb
   obtain ⟨e, h₁, h₂⟩ := key Q hQ Finset.Subset.rfl
   obtain ⟨y, hy, hb⟩ := h e h₁

@@ -36,6 +36,8 @@ meta def mainResults : List (String × Name) :=
    ("The T3 test does not collapse at the singularity", ``Phylogenetics.QuartetTests.t3Test_nonCollapse),
    ("Rhodes 2020, Theorem 2: the quartet distance is a tree metric", ``External.Rhodes2020.theorem2),
    ("Huber et al. 2025, Theorem 5.1", ``External.HuberEtAl2025.theorem5_1),
+   ("Solís-Lemus, Yang, Ané 2016, Fig. 1: the concordance factor of the quartet tree of the cut edge",
+    ``External.SolisLemus2016.nmscCF_cycleNet_abcd),
    ("A blob of a binary level-1 network is a cycle", ``PhyloNetwork.Level1.exists_blobCycle),
    ("Treelike sets of four taxa and the cut edges of their wedge paths",
     ``PhyloNetwork.Level1.isTreelike_iff_hasWedgeCutSplit),

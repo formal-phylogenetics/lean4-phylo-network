@@ -24,7 +24,8 @@ the union of the three half-lines `(p, q, q)`, `q ≤ 1/3`, of the concordance f
   `QuartetTests.t3PValue_asymptoticallyUniform`, with the true topology the maximum likelihood one,
   `QuartetTests.t3Test_null`.
 * Off the null, for a non-cut concordance factor and for an anomalous cut one: the statistic grows linearly
-  and the p-value is exponentially small, `QuartetTests.t3Test_alternative`.
+  and the p-value is exponentially small, `QuartetTests.t3Test_alternative`. A non-cut concordance factor is
+  off the null, `QuartetTests.not_isT3Null_of_isNonCut`.
 * The nesting of ECToBlob §10: the T1 null is inside the T3 null, `QuartetTests.isT3Null_of_isT1Null`, and
   `t3Stat ≤ t1Stat`, `QuartetTests.t3Stat_le_t1Stat`. The two p-values use different reference laws, and at the
   maximum likelihood topology the comparison of p-values goes the other way: `QuartetTests.t3PValue_le_t1PValue`,
@@ -1234,6 +1235,18 @@ theorem t3Test_rejects (hd : IsDist dist) (hs : DisplaysOne dist sides) {q : Fin
 theorem isT3Null_of_isT1Null {p : QuartetTree X → ℝ} {q : Finset X} {s : QuartetTree X} (hs : s ∈ treesOn q)
     (h : IsT1Null p s) : IsT3Null p q :=
   ⟨s, hs, h⟩
+
+/-- **A non-cut concordance factor is off model T3** (`RootedNetwork.IsNonCut`, Definition 15 of Allman
+et al. 2023): on the T3 null two of the three values are equal. From lean4-tinnik
+(`Tinnik/Consistency/T3.lean`). -/
+theorem not_isT3Null_of_isNonCut {p : QuartetTree X → ℝ} {q : Finset X}
+    (h : RootedNetwork.IsNonCut p q) : ¬ IsT3Null p q := by
+  rintro ⟨s, hs, -, heq⟩
+  obtain ⟨r₁, r₂, hne, ha⟩ := QuartetTree.exists_alternatives s
+  obtain ⟨-, -, -, ht₁, ht₂⟩ := alternatives_taxa hne ha
+  have hsq := mem_treesOn.1 hs
+  exact h r₁ (mem_treesOn.2 (ht₁.trans hsq)) r₂ (mem_treesOn.2 (ht₂.trans hsq)) hne
+    (heq r₁ (by rw [ha]; simp) r₂ (by rw [ha]; simp))
 
 /-- **The nesting, on the same reference law.** Judged against the same law, the T1 test of `s` gives a p-value at most
 that of the T3 statistic, since `t3Stat ≤ t1Stat`. This is the sense of ECToBlob §10, "since the null hypothesis for T1 is
